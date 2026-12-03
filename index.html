@@ -389,16 +389,21 @@
       html[data-hatch-size="watch"] .widget-view, html[data-hatch-size="watch_round"] .widget-view { background: #000; }
       html[data-hatch-size="watch_round"] .widget-view { padding: 26px; }
     </style>
-  </head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+</head>
   <body>
-<div id="gate" style="position:fixed;inset:0;z-index:10000;background:linear-gradient(160deg,#ffd3e2,#fff0f5 55%,#ffe3ee);display:flex;align-items:center;justify-content:center">
-  <div class="gate-card">
-    <div class="gate-heart">♥</div>
+<div id="loginGate" style="position:fixed;inset:0;z-index:10000;background:linear-gradient(160deg,#ffd3e2,#fff0f5 55%,#ffe3ee);display:flex;align-items:center;justify-content:center">
+  <div class="lg-card" id="lgCard">
+    <div class="lg-heart">♥</div>
     <h2>小文与小感的甜蜜日常</h2>
-    <p>这是只属于我们两个人的小空间<br>输入密码进入</p>
-    <input id="gatePwd" type="password" inputmode="numeric" placeholder="输入密码" autocomplete="off">
-    <button id="gateBtn" type="button">进入 ♥</button>
-    <div class="gate-msg" id="gateMsg"></div>
+    <p>这是只属于我们两个人的小空间<br>登录一次，以后自动进入</p>
+    <select id="lgWho">
+      <option value="xiaowen@xiaogan.love">小文</option>
+      <option value="xiaogan@xiaogan.love">小感</option>
+    </select>
+    <input id="lgPwd" type="password" placeholder="输入密码" autocomplete="current-password">
+    <button id="lgBtn" type="button">进入 ♥</button>
+    <div class="lg-msg" id="lgMsg"></div>
   </div>
 </div>
 
@@ -572,12 +577,12 @@
         <section class="block" id="moments">
           <div class="sec-head">
             <h2><span class="h-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></span>甜蜜动态</h2>
-            <p>像情侣空间一样发说说、贴照片，把我们的日常记在这里（内容保存在打开它的这台设备上）</p>
+            <p>像情侣空间一样发说说、贴照片，把我们的日常记在这里（云端同步，两个人都能看到）</p>
           </div>
           <div class="mm-card">
             <form id="mmForm">
               <div class="mm-row">
-                <select id="mmAuthor"><option value="小文">小文</option><option value="小感">小感</option></select>
+                <span class="mm-as" id="mmAs">以 小文 的名义</span>
                 <textarea id="mmText" rows="2" placeholder="写一句说说…"></textarea>
               </div>
               <div class="mm-row mm-actions">
@@ -978,20 +983,21 @@
     </script>
   
 <style>
-/* ===== 密码门 ===== */
-#gate{position:fixed;inset:0;z-index:10000;background:linear-gradient(160deg,#ffd3e2,#fff0f5 55%,#ffe3ee);display:flex;align-items:center;justify-content:center;transition:opacity .5s}
-#gate.gone{opacity:0;pointer-events:none}
-.gate-card{background:rgba(255,255,255,.92);border-radius:24px;padding:36px 30px 28px;text-align:center;box-shadow:0 18px 50px rgba(255,94,138,.35);width:min(88vw,340px)}
-.gate-heart{font-size:44px;color:#ff5e8a;animation:gatebeat 1.4s ease-in-out infinite}
-@keyframes gatebeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}}
-.gate-card h2{margin:10px 0 6px;font-size:21px;color:#a03a5c}
-.gate-card p{margin:0 0 18px;font-size:13px;color:#b06a84;line-height:1.7}
-#gatePwd{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid #ffc2d4;border-radius:999px;font-size:16px;text-align:center;outline:none;background:#fff}
-#gatePwd:focus{border-color:#ff5e8a}
-#gateBtn{margin-top:14px;width:100%;padding:12px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(255,94,138,.4)}
-.gate-msg{margin-top:10px;font-size:13px;color:#e0447c;min-height:18px}
-.gate-shake{animation:gateshake .45s}
-@keyframes gateshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+/* ===== 登录门 ===== */
+#loginGate{transition:opacity .5s}
+#loginGate.gone{opacity:0;pointer-events:none}
+.lg-card{background:rgba(255,255,255,.94);border-radius:24px;padding:34px 28px 24px;text-align:center;box-shadow:0 18px 50px rgba(255,94,138,.35);width:min(88vw,340px)}
+.lg-heart{font-size:44px;color:#ff5e8a;animation:lgbeat 1.4s ease-in-out infinite}
+@keyframes lgbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}}
+.lg-card h2{margin:10px 0 6px;font-size:21px;color:#a03a5c}
+.lg-card p{margin:0 0 18px;font-size:13px;color:#b06a84;line-height:1.7}
+#lgWho,#lgPwd{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid #ffc2d4;border-radius:999px;font-size:15px;text-align:center;outline:none;background:#fff;margin-bottom:12px;color:#5b4350}
+#lgWho:focus,#lgPwd:focus{border-color:#ff5e8a}
+#lgBtn{width:100%;padding:12px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(255,94,138,.4)}
+.lg-msg{margin-top:10px;font-size:13px;color:#e0447c;min-height:18px}
+.lg-shake{animation:lgshake .45s}
+@keyframes lgshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+#logoutBtn{position:fixed;top:14px;right:14px;z-index:9998;background:rgba(255,255,255,.85);border:1px solid #ffc2d4;color:#d6336c;border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(255,94,138,.25)}
 /* ===== 音乐播放器 ===== */
 #player{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #plName{max-width:62vw;background:rgba(60,20,35,.72);color:#ffd9e6;font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s;pointer-events:none}
@@ -1005,13 +1011,14 @@
 .hero-sub{color:#c2557a;letter-spacing:.35em;font-size:14px;margin-top:6px}
 .mm-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(255,94,138,.12)}
 .mm-row{display:flex;gap:10px}
-#mmAuthor{flex:0 0 92px;border:2px solid #ffc2d4;border-radius:12px;padding:8px;font-size:14px;color:#a03a5c;background:#fff7fa;outline:none}
+.mm-as{flex:0 0 auto;display:flex;align-items:center;padding:0 12px;border-radius:12px;background:#fff0f5;color:#d6336c;font-size:13.5px;white-space:nowrap}
 #mmText{flex:1;border:2px solid #ffc2d4;border-radius:12px;padding:10px 12px;font-size:14px;resize:vertical;outline:none;font-family:inherit}
-#mmText:focus,#mmAuthor:focus{border-color:#ff5e8a}
+#mmText:focus{border-color:#ff5e8a}
 .mm-actions{margin-top:10px;align-items:center}
 .mm-add{display:inline-block;padding:8px 14px;border-radius:999px;background:#fff0f5;color:#d6336c;font-size:13px;cursor:pointer;border:1px dashed #ff8fb2}
 .mm-count{font-size:12px;color:#b06a84}
 .mm-pub{margin-left:auto;padding:9px 22px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 6px 14px rgba(255,94,138,.35)}
+.mm-pub:disabled{opacity:.55}
 .mm-pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .mm-pre img{width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer}
 .mm-list{margin-top:8px}
@@ -1027,7 +1034,9 @@
 .mm-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px;max-width:520px}
 .mm-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .mm-empty{padding:22px 0 8px;text-align:center;color:#c79;font-size:14px}
+.mm-loading{padding:16px 0 4px;text-align:center;color:#c79;font-size:13px}
 </style>
+<button id="logoutBtn" type="button" style="display:none">退出登录</button>
 <audio id="bgm" preload="auto"></audio>
 <div id="player">
   <div id="plName"></div>
@@ -1040,35 +1049,58 @@
 <script>
 (function(){
   "use strict";
-  /* ---------- 密码门 ---------- */
-  var gate=document.getElementById("gate");
-  function unlock(music){
-    if(gate){gate.classList.add("gone");setTimeout(function(){gate.style.display="none";},550);}
+  var SUPABASE_URL="https://ivuhsqjcgmebvwfgqcaj.supabase.co";
+  var SUPABASE_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2dWhzcWpjZ21lYnZ3ZmdxY2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzU5MzEsImV4cCI6MjExMTg1MTkzMX0.xB7sOFSetVP3KvPEiYRmFHg-ZfpIGoE3bXx_W1mGysU";
+  var NAMES={"xiaowen@xiaogan.love":"小文","xiaogan@xiaogan.love":"小感"};
+  var sb=null, me=null;
+  try{ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON); }catch(e){}
+
+  /* ---------- 登录 ---------- */
+  var gate=document.getElementById("loginGate");
+  var logoutBtn=document.getElementById("logoutBtn");
+  function enterApp(user){
+    me={email:user.email,name:NAMES[user.email]||"小文"};
+    if(gate){ gate.classList.add("gone"); setTimeout(function(){ gate.style.display="none"; },550); }
     document.body.style.overflow="";
-    if(music) kickMusic();
+    if(logoutBtn) logoutBtn.style.display="";
+    var as=document.getElementById("mmAs");
+    if(as) as.textContent="以 "+me.name+" 的名义";
+    loadFeed();
+    kickMusic();
   }
   if(gate){
-    if(localStorage.getItem("sweetGate")==="ok"){ gate.style.display="none"; }
-    else{
-      document.body.style.overflow="hidden";
-      var pwd=document.getElementById("gatePwd"), btn=document.getElementById("gateBtn"), msg=document.getElementById("gateMsg");
-      var tryPwd=function(){
-        if(pwd.value==="5201314"){
-          localStorage.setItem("sweetGate","ok");
-          msg.textContent="";
-          unlock(true);
-        }else{
-          msg.textContent="密码不对哦，再想想 ♥";
-          var card=gate.querySelector(".gate-card");
-          card.classList.remove("gate-shake"); void card.offsetWidth; card.classList.add("gate-shake");
-          pwd.select();
-        }
-      };
-      btn.addEventListener("click",tryPwd);
-      pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") tryPwd(); });
-      setTimeout(function(){ try{ pwd.focus(); }catch(e){} },300);
+    document.body.style.overflow="hidden";
+    if(sb){
+      sb.auth.getSession().then(function(res){
+        if(res.data.session){ enterApp(res.data.session.user); }
+      });
     }
+    var pwd=document.getElementById("lgPwd"), btn=document.getElementById("lgBtn"), msg=document.getElementById("lgMsg");
+    var tryLogin=function(){
+      if(!sb){ msg.textContent="网络不通，刷新一下再试"; return; }
+      var email=document.getElementById("lgWho").value;
+      msg.textContent="正在进入…";
+      sb.auth.signInWithPassword({email:email,password:pwd.value}).then(function(res){
+        if(res.error){
+          msg.textContent="密码不对，或者网络不通，再试一次";
+          var card=document.getElementById("lgCard");
+          card.classList.remove("lg-shake"); void card.offsetWidth; card.classList.add("lg-shake");
+          return;
+        }
+        msg.textContent="";
+        enterApp(res.data.user);
+      });
+    };
+    btn.addEventListener("click",tryLogin);
+    pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") tryLogin(); });
   }
+  if(logoutBtn){
+    logoutBtn.addEventListener("click",function(){
+      if(sb) sb.auth.signOut().then(function(){ location.reload(); });
+      else location.reload();
+    });
+  }
+
   /* ---------- 音乐播放器（可切歌） ---------- */
   var tracks=[
     {t:"比方说当我遇见你",a:"不再说晚安",src:"bgm.mp3"},
@@ -1118,111 +1150,128 @@
     if(kicked) return; kicked=true;
     play();
   }
-  document.addEventListener("pointerdown",function(){ kickMusic(); });
-  document.addEventListener("keydown",function(){ kickMusic(); });
-  play(); /* 先试自动播放，被浏览器拦下也没关系，点任意处会开始 */
-  /* ---------- 甜蜜动态（说说） ---------- */
-  var KEY="sweetMoments.v1";
-  function loadPosts(){
-    try{
-      var raw=localStorage.getItem(KEY);
-      if(raw===null){
-        var seed=[{id:1,author:"小文",text:"小文与小感的甜蜜日常开张啦 ♥ 以后我们的说说和照片，都记在这里。",imgs:[],ts:new Date("2026-11-29T20:00:00+08:00").getTime()}];
-        localStorage.setItem(KEY,JSON.stringify(seed));
-        return seed;
-      }
-      return JSON.parse(raw)||[];
-    }catch(e){ return []; }
-  }
-  function savePosts(list){
-    try{ localStorage.setItem(KEY,JSON.stringify(list)); return true; }
-    catch(e){ alert("这台设备存满啦，先删几条旧动态，或者少放几张图再试试。"); return false; }
-  }
-  var posts=loadPosts();
+  document.addEventListener("pointerdown",function(){ if(me) kickMusic(); });
+
+  /* ---------- 甜蜜动态（云端同步） ---------- */
   var listEl=document.getElementById("mmList"), emptyEl=document.getElementById("mmEmpty");
   function fmt(ts){
     var d=new Date(ts), p=function(n){ return (n<10?"0":"")+n; };
     return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
-  function render(){
-    listEl.innerHTML="";
-    emptyEl.style.display=posts.length?"none":"";
-    posts.slice().sort(function(a,b){ return b.ts-a.ts; }).forEach(function(post){
-      var wrap=document.createElement("div"); wrap.className="mm-post";
-      var ava=document.createElement("div"); ava.className="mm-ava"+(post.author==="小感"?" gan":""); ava.textContent=post.author.slice(0,1);
-      var main=document.createElement("div"); main.className="mm-main";
-      var head=document.createElement("div"); head.className="mm-head";
-      var nm=document.createElement("span"); nm.className="mm-name"; nm.textContent=post.author;
-      var tm=document.createElement("span"); tm.className="mm-time"; tm.textContent=fmt(post.ts);
-      var del=document.createElement("button"); del.className="mm-del"; del.type="button"; del.textContent="删除";
-      del.addEventListener("click",function(){
-        if(!confirm("删掉这条动态？")) return;
-        posts=posts.filter(function(x){ return x.id!==post.id; });
-        if(savePosts(posts)) render();
-      });
-      head.appendChild(nm); head.appendChild(tm); head.appendChild(del);
-      main.appendChild(head);
-      if(post.text){
-        var tx=document.createElement("p"); tx.className="mm-text"; tx.textContent=post.text;
-        main.appendChild(tx);
-      }
-      if(post.imgs&&post.imgs.length){
-        var grid=document.createElement("div"); grid.className="mm-imgs";
-        post.imgs.forEach(function(src){
-          var im=document.createElement("img"); im.src=src; im.loading="lazy"; grid.appendChild(im);
+  function loadFeed(){
+    if(!sb||!listEl) return;
+    listEl.innerHTML='<div class="mm-loading">正在加载…</div>';
+    sb.from("moments").select("*").order("created_at",{ascending:false}).then(function(res){
+      if(res.error){ listEl.innerHTML='<div class="mm-loading">加载失败，检查一下网络再刷新</div>'; return; }
+      var rows=res.data||[];
+      var paths=[];
+      rows.forEach(function(r){ (r.images||[]).forEach(function(p){ paths.push(p); }); });
+      var render=function(urlMap){
+        listEl.innerHTML="";
+        if(emptyEl) emptyEl.style.display=rows.length?"none":"";
+        rows.forEach(function(post){
+          var wrap=document.createElement("div"); wrap.className="mm-post";
+          var ava=document.createElement("div"); ava.className="mm-ava"+(post.author==="小感"?" gan":""); ava.textContent=post.author.slice(0,1);
+          var main=document.createElement("div"); main.className="mm-main";
+          var head=document.createElement("div"); head.className="mm-head";
+          var nm=document.createElement("span"); nm.className="mm-name"; nm.textContent=post.author;
+          var tm=document.createElement("span"); tm.className="mm-time"; tm.textContent=fmt(post.created_at);
+          var del=document.createElement("button"); del.className="mm-del"; del.type="button"; del.textContent="删除";
+          del.addEventListener("click",function(){
+            if(!confirm("删掉这条动态？")) return;
+            sb.from("moments").delete().eq("id",post.id).then(function(){
+              if(post.images&&post.images.length) sb.storage.from("moments").remove(post.images);
+              loadFeed();
+            });
+          });
+          head.appendChild(nm); head.appendChild(tm); head.appendChild(del);
+          main.appendChild(head);
+          if(post.text){
+            var tx=document.createElement("p"); tx.className="mm-text"; tx.textContent=post.text;
+            main.appendChild(tx);
+          }
+          if(post.images&&post.images.length){
+            var grid=document.createElement("div"); grid.className="mm-imgs";
+            post.images.forEach(function(p){
+              if(!urlMap[p]) return;
+              var im=document.createElement("img"); im.src=urlMap[p]; im.loading="lazy"; grid.appendChild(im);
+            });
+            main.appendChild(grid);
+          }
+          wrap.appendChild(ava); wrap.appendChild(main);
+          listEl.appendChild(wrap);
         });
-        main.appendChild(grid);
-      }
-      wrap.appendChild(ava); wrap.appendChild(main);
-      listEl.appendChild(wrap);
+      };
+      if(!paths.length){ render({}); return; }
+      sb.storage.from("moments").createSignedUrls(paths,3600).then(function(r2){
+        var map={};
+        (r2.data||[]).forEach(function(x,i){ if(x&&x.signedUrl) map[paths[i]]=x.signedUrl; });
+        render(map);
+      });
     });
   }
-  var pendingImgs=[];
+  var pendingBlobs=[], pendingUrls=[];
   var fileInput=document.getElementById("mmFiles"), preEl=document.getElementById("mmPre"), cntEl=document.getElementById("mmCount");
   function refreshPre(){
+    if(!preEl) return;
     preEl.innerHTML="";
-    pendingImgs.forEach(function(src,i){
+    pendingUrls.forEach(function(src,i){
       var im=document.createElement("img"); im.src=src; im.title="点击移除";
-      im.addEventListener("click",function(){ pendingImgs.splice(i,1); refreshPre(); });
+      im.addEventListener("click",function(){ pendingBlobs.splice(i,1); pendingUrls.splice(i,1); refreshPre(); });
       preEl.appendChild(im);
     });
-    cntEl.textContent=pendingImgs.length?("已选 "+pendingImgs.length+" 张，点图片可移除"):"";
+    if(cntEl) cntEl.textContent=pendingBlobs.length?("已选 "+pendingBlobs.length+" 张，点图片可移除"):"";
   }
-  function fileToDataURL(file,cb){
+  function fileToBlob(file,cb){
     var rd=new FileReader();
     rd.onload=function(){
       var img=new Image();
       img.onload=function(){
-        var max=1280, w=img.width, h=img.height, s=Math.min(1,max/Math.max(w,h));
+        var max=1280, s=Math.min(1,max/Math.max(img.width,img.height));
         var cv=document.createElement("canvas");
-        cv.width=Math.round(w*s); cv.height=Math.round(h*s);
+        cv.width=Math.round(img.width*s); cv.height=Math.round(img.height*s);
         cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-        cb(cv.toDataURL("image/jpeg",0.82));
+        cv.toBlob(function(b){ cb(b,cv.toDataURL("image/jpeg",0.82)); },"image/jpeg",0.82);
       };
       img.src=rd.result;
     };
     rd.readAsDataURL(file);
   }
-  fileInput.addEventListener("change",function(){
-    var files=Array.prototype.slice.call(fileInput.files||[]).slice(0,9-pendingImgs.length);
-    files.forEach(function(f){ fileToDataURL(f,function(url){ pendingImgs.push(url); refreshPre(); }); });
-    fileInput.value="";
-  });
-  document.getElementById("mmForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var text=document.getElementById("mmText").value.trim();
-    if(!text&&!pendingImgs.length){ alert("写点什么，或者加张图片吧 ♥"); return; }
-    var post={id:Date.now(),author:document.getElementById("mmAuthor").value,text:text,imgs:pendingImgs.slice(),ts:Date.now()};
-    posts.push(post);
-    if(savePosts(posts)){
-      document.getElementById("mmText").value="";
-      pendingImgs=[]; refreshPre();
-      render();
-    }else{
-      posts.pop();
-    }
-  });
-  render();
+  if(fileInput){
+    fileInput.addEventListener("change",function(){
+      var files=Array.prototype.slice.call(fileInput.files||[]).slice(0,9-pendingBlobs.length);
+      files.forEach(function(f){ fileToBlob(f,function(b,url){ if(b){ pendingBlobs.push(b); pendingUrls.push(url); refreshPre(); } }); });
+      fileInput.value="";
+    });
+  }
+  var mmForm=document.getElementById("mmForm");
+  if(mmForm){
+    mmForm.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(!me){ alert("先登录哦"); return; }
+      var text=document.getElementById("mmText").value.trim();
+      if(!text&&!pendingBlobs.length){ alert("写点什么，或者加张图片吧 ♥"); return; }
+      var pubBtn=mmForm.querySelector(".mm-pub");
+      pubBtn.disabled=true; pubBtn.textContent="发表中…";
+      var stamp=Date.now(), paths=[], chain=Promise.resolve();
+      pendingBlobs.forEach(function(b,i){
+        var path=stamp+"-"+i+".jpg"; paths.push(path);
+        chain=chain.then(function(){ return sb.storage.from("moments").upload(path,b,{contentType:"image/jpeg"}); });
+      });
+      chain.then(function(){
+        return sb.from("moments").insert({author:me.name,text:text,images:paths});
+      }).then(function(res){
+        pubBtn.disabled=false; pubBtn.textContent="发表";
+        if(res.error){ alert("发表失败，检查一下网络再试"); return; }
+        document.getElementById("mmText").value="";
+        pendingBlobs=[]; pendingUrls=[]; refreshPre();
+        loadFeed();
+      });
+    });
+  }
+
+  /* ---------- PWA ---------- */
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
 })();
 </script>
 </body>
