@@ -941,5 +941,34 @@
         }
       })();
     </script>
-  </body>
+  
+<style>
+#bgmBtn{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:9999;box-shadow:0 6px 18px rgba(255,94,138,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+#bgmBtn:hover{transform:scale(1.08)}
+#bgmBtn.playing{animation:bgmspin 3.2s linear infinite}
+@keyframes bgmspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#bgmTip{position:fixed;right:80px;bottom:32px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .4s}
+#bgmTip.show{opacity:1}
+</style>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<button id="bgmBtn" type="button" aria-label="背景音乐开关" title="背景音乐：比方说当我遇见你 — 不再说晚安">♪</button>
+<div id="bgmTip">♪ 比方说当我遇见你 — 不再说晚安</div>
+<script>
+(function(){
+  var audio=document.getElementById("bgm"),btn=document.getElementById("bgmBtn"),tip=document.getElementById("bgmTip");
+  if(!audio||!btn)return;
+  audio.volume=0.65;
+  var tipShown=false;
+  function sync(){btn.classList.toggle("playing",!audio.paused);}
+  function showTip(){if(tipShown)return;tipShown=true;tip.classList.add("show");setTimeout(function(){tip.classList.remove("show");},3200);}
+  function play(){var p=audio.play();if(p&&p.then)p.then(function(){sync();showTip();}).catch(function(){sync();});else sync();}
+  btn.addEventListener("click",function(e){e.stopPropagation();if(audio.paused)play();else{audio.pause();sync();}});
+  function kick(){play();document.removeEventListener("pointerdown",kick);document.removeEventListener("keydown",kick);}
+  document.addEventListener("pointerdown",kick);
+  document.addEventListener("keydown",kick);
+  play();
+  sync();
+})();
+</script>
+</body>
 </html>
