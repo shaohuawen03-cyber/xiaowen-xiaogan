@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小文与小感的甜蜜日常</title>
+<meta name="theme-color" content="#ff5e8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(170deg,#ffe3ee,#fff6f9 45%,#ffeef5);color:#5b4350;min-height:100vh}
+.hidden{display:none!important}
+/* 登录 */
+#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:rgba(255,255,255,.95);border-radius:24px;padding:36px 28px 26px;text-align:center;box-shadow:0 18px 50px rgba(255,94,138,.30);width:min(92vw,350px)}
+.login-heart{font-size:44px;color:#ff5e8a;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}}
+.login-card h1{margin:10px 0 4px;font-size:21px;color:#a03a5c}
+.login-card .sub{margin:0 0 20px;font-size:13px;color:#b06a84}
+.login-card select,.login-card input{width:100%;padding:12px 14px;border:2px solid #ffc2d4;border-radius:999px;font-size:15px;outline:none;background:#fff;margin-bottom:12px;text-align:center;color:#5b4350}
+.login-card select:focus,.login-card input:focus{border-color:#ff5e8a}
+#loginBtn{width:100%;padding:12px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(255,94,138,.4)}
+#loginErr{min-height:20px;font-size:13px;color:#e0447c;margin-top:10px}
+.login-note{font-size:12px;color:#c79;margin-top:6px}
+/* 主界面 */
+#appView{max-width:680px;margin:0 auto;padding:18px 14px 120px}
+.app-head{text-align:center;padding:18px 0 6px}
+.app-head h1{margin:0;font-size:24px;color:#a03a5c}
+.app-head .days{margin-top:8px;font-size:14px;color:#d6336c}
+.app-head .me{margin-top:4px;font-size:12.5px;color:#b06a84}
+#logoutBtn{margin-top:8px;background:none;border:1px solid #ffc2d4;color:#d6336c;border-radius:999px;padding:5px 14px;font-size:12.5px;cursor:pointer}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(255,94,138,.12);margin-top:16px}
+.card h2{margin:0 0 4px;font-size:17px;color:#a03a5c}
+.card .hint{font-size:12.5px;color:#c79;margin:0 0 10px}
+#mmText{width:100%;border:2px solid #ffc2d4;border-radius:12px;padding:10px 12px;font-size:14.5px;resize:vertical;outline:none;font-family:inherit}
+#mmText:focus{border-color:#ff5e8a}
+.mm-actions{display:flex;align-items:center;gap:10px;margin-top:10px}
+.mm-add{padding:8px 14px;border-radius:999px;background:#fff0f5;color:#d6336c;font-size:13px;cursor:pointer;border:1px dashed #ff8fb2}
+.mm-count{font-size:12px;color:#b06a84}
+#mmPub{margin-left:auto;padding:9px 22px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 6px 14px rgba(255,94,138,.35)}
+#mmPub:disabled{opacity:.55}
+.mm-pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mm-pre img{width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer}
+.mm-post{display:flex;gap:12px;padding:16px 2px;border-top:1px solid #ffe3ee}
+.mm-ava{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+.mm-ava.gan{background:linear-gradient(135deg,#f6b8d0,#e77aa2)}
+.mm-main{flex:1;min-width:0}
+.mm-head{display:flex;align-items:baseline;gap:8px}
+.mm-name{font-weight:700;color:#a03a5c;font-size:15px}
+.mm-time{font-size:12px;color:#c79}
+.mm-del{margin-left:auto;background:none;border:none;color:#d8a;font-size:12px;cursor:pointer}
+.mm-text{margin:5px 0 0;font-size:14.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.mm-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px;max-width:520px}
+.mm-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.mm-empty{padding:20px 0 6px;text-align:center;color:#c79;font-size:14px}
+#feedMsg{text-align:center;color:#c79;font-size:13px;padding:14px 0 2px}
+/* 音乐播放器 */
+#player{position:fixed;right:16px;bottom:16px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#plName{max-width:62vw;background:rgba(60,20,35,.72);color:#ffd9e6;font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s;pointer-events:none}
+#plName.show{opacity:1}
+#plRow{display:flex;align-items:center;gap:10px}
+.pl-side{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:#fff;color:#ff5e8a;font-size:17px;cursor:pointer;box-shadow:0 5px 14px rgba(255,94,138,.35)}
+#bgmBtn{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:23px;cursor:pointer;box-shadow:0 7px 18px rgba(255,94,138,.5)}
+#bgmBtn.playing{animation:spin 3.4s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="loginView">
+  <div class="login-card">
+    <div class="login-heart">♥</div>
+    <h1>小文与小感的甜蜜日常</h1>
+    <p class="sub">只属于我们两个人的小空间</p>
+    <select id="loginWho">
+      <option value="xiaowen@xiaogan.love">小文</option>
+      <option value="xiaogan@xiaogan.love">小感</option>
+    </select>
+    <input id="loginPwd" type="password" placeholder="输入密码" autocomplete="current-password">
+    <button id="loginBtn" type="button">进入 ♥</button>
+    <div id="loginErr"></div>
+    <p class="login-note">登录后两个人看到的是同一份动态，实时同步</p>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <div class="app-head">
+    <h1>小文与小感的甜蜜日常</h1>
+    <div class="days" id="daysLine"></div>
+    <div class="me" id="meLine"></div>
+    <button id="logoutBtn" type="button">退出登录</button>
+  </div>
+
+  <div class="card">
+    <h2>甜蜜动态</h2>
+    <p class="hint">发说说、贴照片，两个人都看得到</p>
+    <textarea id="mmText" rows="3" placeholder="写一句说说…"></textarea>
+    <div class="mm-actions">
+      <label class="mm-add">＋ 添加图片<input id="mmFiles" type="file" accept="image/*" multiple hidden></label>
+      <span class="mm-count" id="mmCount"></span>
+      <button id="mmPub" type="button">发表</button>
+    </div>
+    <div class="mm-pre" id="mmPre"></div>
+    <div id="feedMsg">正在加载…</div>
+    <div id="mmList"></div>
+    <div class="mm-empty hidden" id="mmEmpty">还没有动态，来发第一条说说吧。</div>
+  </div>
+</div>
+
+<audio id="bgm" preload="auto"></audio>
+<div id="player" class="hidden">
+  <div id="plName"></div>
+  <div id="plRow">
+    <button class="pl-side" id="plPrev" type="button" aria-label="上一首">❮</button>
+    <button id="bgmBtn" type="button" aria-label="播放或暂停背景音乐">♪</button>
+    <button class="pl-side" id="plNext" type="button" aria-label="下一首">❯</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SUPABASE_URL="https://ivuhsqjcgmebvwfgqcaj.supabase.co";
+  var SUPABASE_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2dWhzcWpjZ21lYnZ3ZmdxY2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNzU5MzEsImV4cCI6MjExMTg1MTkzMX0.xB7sOFSetVP3KvPEiYRmFHg-ZfpIGoE3bXx_W1mGysU";
+  var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON);
+  var NAMES={"xiaowen@xiaogan.love":"小文","xiaogan@xiaogan.love":"小感"};
+  var me=null;
+
+  var loginView=document.getElementById("loginView"), appView=document.getElementById("appView"),
+      player=document.getElementById("player");
+
+  /* ---------- 天数 ---------- */
+  var start=new Date("2026-11-29T00:00:00+08:00");
+  var days=Math.floor((Date.now()-start.getTime())/86400000)+1;
+  document.getElementById("daysLine").textContent="在一起的第 "+days+" 天 ♥";
+
+  /* ---------- 登录 ---------- */
+  var loginErr=document.getElementById("loginErr");
+  function doLogin(){
+    var email=document.getElementById("loginWho").value;
+    var pwd=document.getElementById("loginPwd").value;
+    loginErr.textContent="";
+    if(!pwd){ loginErr.textContent="先输入密码哦"; return; }
+    sb.auth.signInWithPassword({email:email,password:pwd}).then(function(res){
+      if(res.error){ loginErr.textContent="密码不对，或者网络不通，再试一次"; return; }
+      enterApp(res.data.user);
+    });
+  }
+  document.getElementById("loginBtn").addEventListener("click",doLogin);
+  document.getElementById("loginPwd").addEventListener("keydown",function(e){ if(e.key==="Enter") doLogin(); });
+  document.getElementById("logoutBtn").addEventListener("click",function(){
+    sb.auth.signOut().then(function(){ location.reload(); });
+  });
+
+  function enterApp(user){
+    me={email:user.email,name:NAMES[user.email]||"小文"};
+    loginView.classList.add("hidden");
+    appView.classList.remove("hidden");
+    player.classList.remove("hidden");
+    document.getElementById("meLine").textContent="当前身份："+me.name;
+    loadFeed();
+    kickMusic();
+  }
+  sb.auth.getSession().then(function(res){
+    if(res.data.session) enterApp(res.data.session.user);
+  });
+
+  /* ---------- 动态 ---------- */
+  var listEl=document.getElementById("mmList"), emptyEl=document.getElementById("mmEmpty"),
+      feedMsg=document.getElementById("feedMsg");
+  function fmt(ts){
+    var d=new Date(ts), p=function(n){ return (n<10?"0":"")+n; };
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
+  function loadFeed(){
+    feedMsg.textContent="正在加载…";
+    sb.from("moments").select("*").order("created_at",{ascending:false}).then(function(res){
+      if(res.error){ feedMsg.textContent="加载失败，检查一下网络再刷新"; return; }
+      var rows=res.data||[];
+      var paths=[];
+      rows.forEach(function(r){ (r.images||[]).forEach(function(p){ paths.push(p); }); });
+      var render=function(urlMap){
+        feedMsg.textContent="";
+        listEl.innerHTML="";
+        emptyEl.classList.toggle("hidden",rows.length>0);
+        rows.forEach(function(post){
+          var wrap=document.createElement("div"); wrap.className="mm-post";
+          var ava=document.createElement("div"); ava.className="mm-ava"+(post.author==="小感"?" gan":""); ava.textContent=post.author.slice(0,1);
+          var main=document.createElement("div"); main.className="mm-main";
+          var head=document.createElement("div"); head.className="mm-head";
+          var nm=document.createElement("span"); nm.className="mm-name"; nm.textContent=post.author;
+          var tm=document.createElement("span"); tm.className="mm-time"; tm.textContent=fmt(post.created_at);
+          var del=document.createElement("button"); del.className="mm-del"; del.type="button"; del.textContent="删除";
+          del.addEventListener("click",function(){
+            if(!confirm("删掉这条动态？")) return;
+            sb.from("moments").delete().eq("id",post.id).then(function(){
+              if(post.images&&post.images.length) sb.storage.from("moments").remove(post.images);
+              loadFeed();
+            });
+          });
+          head.appendChild(nm); head.appendChild(tm); head.appendChild(del);
+          main.appendChild(head);
+          if(post.text){
+            var tx=document.createElement("p"); tx.className="mm-text"; tx.textContent=post.text;
+            main.appendChild(tx);
+          }
+          if(post.images&&post.images.length){
+            var grid=document.createElement("div"); grid.className="mm-imgs";
+            post.images.forEach(function(p){
+              if(!urlMap[p]) return;
+              var im=document.createElement("img"); im.src=urlMap[p]; im.loading="lazy"; grid.appendChild(im);
+            });
+            main.appendChild(grid);
+          }
+          wrap.appendChild(ava); wrap.appendChild(main);
+          listEl.appendChild(wrap);
+        });
+      };
+      if(!paths.length){ render({}); return; }
+      sb.storage.from("moments").createSignedUrls(paths,3600).then(function(r2){
+        var map={};
+        (r2.data||[]).forEach(function(x,i){ if(x&&x.signedUrl) map[paths[i]]=x.signedUrl; });
+        render(map);
+      });
+    });
+  }
+
+  var pendingBlobs=[], pendingUrls=[];
+  var fileInput=document.getElementById("mmFiles"), preEl=document.getElementById("mmPre"), cntEl=document.getElementById("mmCount");
+  function refreshPre(){
+    preEl.innerHTML="";
+    pendingUrls.forEach(function(src,i){
+      var im=document.createElement("img"); im.src=src; im.title="点击移除";
+      im.addEventListener("click",function(){ pendingBlobs.splice(i,1); pendingUrls.splice(i,1); refreshPre(); });
+      preEl.appendChild(im);
+    });
+    cntEl.textContent=pendingBlobs.length?("已选 "+pendingBlobs.length+" 张，点图片可移除"):"";
+  }
+  function fileToBlob(file,cb){
+    var rd=new FileReader();
+    rd.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=1280, s=Math.min(1,max/Math.max(img.width,img.height));
+        var cv=document.createElement("canvas");
+        cv.width=Math.round(img.width*s); cv.height=Math.round(img.height*s);
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        cv.toBlob(function(b){ cb(b,cv.toDataURL("image/jpeg",0.82)); },"image/jpeg",0.82);
+      };
+      img.src=rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+  fileInput.addEventListener("change",function(){
+    var files=Array.prototype.slice.call(fileInput.files||[]).slice(0,9-pendingBlobs.length);
+    files.forEach(function(f){ fileToBlob(f,function(b,url){ if(b){ pendingBlobs.push(b); pendingUrls.push(url); refreshPre(); } }); });
+    fileInput.value="";
+  });
+  var pubBtn=document.getElementById("mmPub");
+  pubBtn.addEventListener("click",function(){
+    var text=document.getElementById("mmText").value.trim();
+    if(!text&&!pendingBlobs.length){ alert("写点什么，或者加张图片吧 ♥"); return; }
+    pubBtn.disabled=true; pubBtn.textContent="发表中…";
+    var stamp=Date.now(), paths=[], chain=Promise.resolve();
+    pendingBlobs.forEach(function(b,i){
+      var path=stamp+"-"+i+".jpg"; paths.push(path);
+      chain=chain.then(function(){ return sb.storage.from("moments").upload(path,b,{contentType:"image/jpeg"}); });
+    });
+    chain.then(function(){
+      return sb.from("moments").insert({author:me.name,text:text,images:paths});
+    }).then(function(res){
+      pubBtn.disabled=false; pubBtn.textContent="发表";
+      if(res.error){ alert("发表失败，检查一下网络再试"); return; }
+      document.getElementById("mmText").value="";
+      pendingBlobs=[]; pendingUrls=[]; refreshPre();
+      loadFeed();
+    });
+  });
+
+  /* ---------- 音乐 ---------- */
+  var tracks=[
+    {t:"比方说当我遇见你",a:"不再说晚安",src:"bgm.mp3"},
+    {t:"爱情",a:"不再说晚安",src:"track1.mp3"},
+    {t:"Afterglow",a:"不再说晚安 / 不再说早安 / Lumo",src:"track2.mp3"},
+    {t:"Anybody else but you",a:"不再说晚安",src:"track3.mp3"},
+    {t:"晚安",a:"颜人中",src:"track4.mp3"}
+  ];
+  var audio=document.getElementById("bgm"), playBtn=document.getElementById("bgmBtn"), nameEl=document.getElementById("plName");
+  audio.volume=0.65;
+  var idx=parseInt(localStorage.getItem("bgmIdx")||"0",10);
+  if(!(idx>=0&&idx<tracks.length)) idx=0;
+  var nameTimer=null;
+  function showName(){
+    nameEl.textContent="♪ "+tracks[idx].t+" — "+tracks[idx].a;
+    nameEl.classList.add("show");
+    clearTimeout(nameTimer);
+    nameTimer=setTimeout(function(){ nameEl.classList.remove("show"); },3600);
+  }
+  function syncBtn(){
+    playBtn.classList.toggle("playing",!audio.paused);
+    playBtn.textContent=audio.paused?"♪":"❚❚";
+  }
+  function play(){
+    var p=audio.play();
+    if(p&&p.then) p.then(syncBtn).catch(syncBtn); else syncBtn();
+  }
+  function load(i,auto){
+    idx=((i%tracks.length)+tracks.length)%tracks.length;
+    localStorage.setItem("bgmIdx",String(idx));
+    audio.src=tracks[idx].src;
+    showName();
+    if(auto) play(); else syncBtn();
+  }
+  document.getElementById("plPrev").addEventListener("click",function(e){ e.stopPropagation(); load(idx-1,!audio.paused); });
+  document.getElementById("plNext").addEventListener("click",function(e){ e.stopPropagation(); load(idx+1,!audio.paused); });
+  playBtn.addEventListener("click",function(e){ e.stopPropagation(); if(audio.paused) play(); else { audio.pause(); syncBtn(); } });
+  audio.addEventListener("ended",function(){ load(idx+1,true); });
+  audio.addEventListener("play",syncBtn);
+  audio.addEventListener("pause",syncBtn);
+  audio.src=tracks[idx].src;
+  showName(); syncBtn();
+  var kicked=false;
+  function kickMusic(){ if(kicked) return; kicked=true; play(); }
+  document.addEventListener("pointerdown",function(){ if(me) kickMusic(); });
+
+  /* ---------- PWA ---------- */
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+})();
+</script>
+</body>
+</html>
