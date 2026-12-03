@@ -23,7 +23,7 @@
       })();
     </script>
     <link rel="icon" href="data:," />
-    <title>小文 ♥ 小感 · 情侣记录</title>
+    <title>小文与小感的甜蜜日常</title>
     <style>
       /* Phone tap targets: at least 32px tall. */
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
@@ -391,6 +391,17 @@
     </style>
   </head>
   <body>
+<div id="gate" style="position:fixed;inset:0;z-index:10000;background:linear-gradient(160deg,#ffd3e2,#fff0f5 55%,#ffe3ee);display:flex;align-items:center;justify-content:center">
+  <div class="gate-card">
+    <div class="gate-heart">♥</div>
+    <h2>小文与小感的甜蜜日常</h2>
+    <p>这是只属于我们两个人的小空间<br>输入密码进入</p>
+    <input id="gatePwd" type="password" inputmode="numeric" placeholder="输入密码" autocomplete="off">
+    <button id="gateBtn" type="button">进入 ♥</button>
+    <div class="gate-msg" id="gateMsg"></div>
+  </div>
+</div>
+
     <!-- ================= App view ================= -->
     <div class="app-view">
       <header class="hero">
@@ -413,7 +424,8 @@
                 <span class="name">小感</span>
               </div>
             </div>
-            <h1>小文 ♥ 小感</h1>
+            <h1>小文与小感的甜蜜日常</h1>
+            <p class="hero-sub">小 文 ♥ 小 感</p>
             <p class="since">我们的故事，从 2026 年 11 月 29 日开始</p>
             <div class="daycount">
               <span class="num" id="dayNum">–</span><span class="unit">天</span>
@@ -554,6 +566,29 @@
               </div>
             </div>
             <p class="session-note" style="text-align:center; margin-top:14px;">回答只保存在这次打开的页面里。</p>
+          </div>
+        </section>
+
+        <section class="block" id="moments">
+          <div class="sec-head">
+            <h2><span class="h-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></span>甜蜜动态</h2>
+            <p>像情侣空间一样发说说、贴照片，把我们的日常记在这里（内容保存在打开它的这台设备上）</p>
+          </div>
+          <div class="mm-card">
+            <form id="mmForm">
+              <div class="mm-row">
+                <select id="mmAuthor"><option value="小文">小文</option><option value="小感">小感</option></select>
+                <textarea id="mmText" rows="2" placeholder="写一句说说…"></textarea>
+              </div>
+              <div class="mm-row mm-actions">
+                <label class="mm-add">＋ 添加图片<input id="mmFiles" type="file" accept="image/*" multiple hidden></label>
+                <span class="mm-count" id="mmCount"></span>
+                <button class="mm-pub" type="submit">发表</button>
+              </div>
+              <div class="mm-pre" id="mmPre"></div>
+            </form>
+            <div class="mm-list" id="mmList"></div>
+            <div class="mm-empty" id="mmEmpty">还没有动态，来发第一条说说吧。</div>
           </div>
         </section>
 
@@ -943,31 +978,251 @@
     </script>
   
 <style>
-#bgmBtn{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:9999;box-shadow:0 6px 18px rgba(255,94,138,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s}
-#bgmBtn:hover{transform:scale(1.08)}
-#bgmBtn.playing{animation:bgmspin 3.2s linear infinite}
+/* ===== 密码门 ===== */
+#gate{position:fixed;inset:0;z-index:10000;background:linear-gradient(160deg,#ffd3e2,#fff0f5 55%,#ffe3ee);display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+#gate.gone{opacity:0;pointer-events:none}
+.gate-card{background:rgba(255,255,255,.92);border-radius:24px;padding:36px 30px 28px;text-align:center;box-shadow:0 18px 50px rgba(255,94,138,.35);width:min(88vw,340px)}
+.gate-heart{font-size:44px;color:#ff5e8a;animation:gatebeat 1.4s ease-in-out infinite}
+@keyframes gatebeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}}
+.gate-card h2{margin:10px 0 6px;font-size:21px;color:#a03a5c}
+.gate-card p{margin:0 0 18px;font-size:13px;color:#b06a84;line-height:1.7}
+#gatePwd{width:100%;box-sizing:border-box;padding:12px 14px;border:2px solid #ffc2d4;border-radius:999px;font-size:16px;text-align:center;outline:none;background:#fff}
+#gatePwd:focus{border-color:#ff5e8a}
+#gateBtn{margin-top:14px;width:100%;padding:12px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(255,94,138,.4)}
+.gate-msg{margin-top:10px;font-size:13px;color:#e0447c;min-height:18px}
+.gate-shake{animation:gateshake .45s}
+@keyframes gateshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+/* ===== 音乐播放器 ===== */
+#player{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#plName{max-width:62vw;background:rgba(60,20,35,.72);color:#ffd9e6;font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s;pointer-events:none}
+#plName.show{opacity:1}
+#plRow{display:flex;align-items:center;gap:10px}
+.pl-side{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:#fff;color:#ff5e8a;font-size:17px;cursor:pointer;box-shadow:0 5px 14px rgba(255,94,138,.35);display:flex;align-items:center;justify-content:center}
+#bgmBtn{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:23px;cursor:pointer;box-shadow:0 7px 18px rgba(255,94,138,.5);display:flex;align-items:center;justify-content:center}
+#bgmBtn.playing{animation:bgmspin 3.4s linear infinite}
 @keyframes bgmspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-#bgmTip{position:fixed;right:80px;bottom:32px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .4s}
-#bgmTip.show{opacity:1}
+/* ===== 甜蜜动态 ===== */
+.hero-sub{color:#c2557a;letter-spacing:.35em;font-size:14px;margin-top:6px}
+.mm-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(255,94,138,.12)}
+.mm-row{display:flex;gap:10px}
+#mmAuthor{flex:0 0 92px;border:2px solid #ffc2d4;border-radius:12px;padding:8px;font-size:14px;color:#a03a5c;background:#fff7fa;outline:none}
+#mmText{flex:1;border:2px solid #ffc2d4;border-radius:12px;padding:10px 12px;font-size:14px;resize:vertical;outline:none;font-family:inherit}
+#mmText:focus,#mmAuthor:focus{border-color:#ff5e8a}
+.mm-actions{margin-top:10px;align-items:center}
+.mm-add{display:inline-block;padding:8px 14px;border-radius:999px;background:#fff0f5;color:#d6336c;font-size:13px;cursor:pointer;border:1px dashed #ff8fb2}
+.mm-count{font-size:12px;color:#b06a84}
+.mm-pub{margin-left:auto;padding:9px 22px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 6px 14px rgba(255,94,138,.35)}
+.mm-pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mm-pre img{width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer}
+.mm-list{margin-top:8px}
+.mm-post{display:flex;gap:12px;padding:16px 2px;border-top:1px solid #ffe3ee}
+.mm-ava{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff8fb2,#ff5e8a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+.mm-ava.gan{background:linear-gradient(135deg,#f6b8d0,#e77aa2)}
+.mm-main{flex:1;min-width:0}
+.mm-head{display:flex;align-items:baseline;gap:8px}
+.mm-name{font-weight:700;color:#a03a5c;font-size:15px}
+.mm-time{font-size:12px;color:#c79}
+.mm-del{margin-left:auto;background:none;border:none;color:#d8a;font-size:12px;cursor:pointer}
+.mm-text{margin:5px 0 0;font-size:14.5px;line-height:1.75;color:#5b4350;white-space:pre-wrap;word-break:break-word}
+.mm-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px;max-width:520px}
+.mm-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.mm-empty{padding:22px 0 8px;text-align:center;color:#c79;font-size:14px}
 </style>
-<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
-<button id="bgmBtn" type="button" aria-label="背景音乐开关" title="背景音乐：比方说当我遇见你 — 不再说晚安">♪</button>
-<div id="bgmTip">♪ 比方说当我遇见你 — 不再说晚安</div>
+<audio id="bgm" preload="auto"></audio>
+<div id="player">
+  <div id="plName"></div>
+  <div id="plRow">
+    <button class="pl-side" id="plPrev" type="button" aria-label="上一首">❮</button>
+    <button id="bgmBtn" type="button" aria-label="播放或暂停背景音乐">♪</button>
+    <button class="pl-side" id="plNext" type="button" aria-label="下一首">❯</button>
+  </div>
+</div>
 <script>
 (function(){
-  var audio=document.getElementById("bgm"),btn=document.getElementById("bgmBtn"),tip=document.getElementById("bgmTip");
-  if(!audio||!btn)return;
+  "use strict";
+  /* ---------- 密码门 ---------- */
+  var gate=document.getElementById("gate");
+  function unlock(music){
+    if(gate){gate.classList.add("gone");setTimeout(function(){gate.style.display="none";},550);}
+    document.body.style.overflow="";
+    if(music) kickMusic();
+  }
+  if(gate){
+    if(localStorage.getItem("sweetGate")==="ok"){ gate.style.display="none"; }
+    else{
+      document.body.style.overflow="hidden";
+      var pwd=document.getElementById("gatePwd"), btn=document.getElementById("gateBtn"), msg=document.getElementById("gateMsg");
+      var tryPwd=function(){
+        if(pwd.value==="5201314"){
+          localStorage.setItem("sweetGate","ok");
+          msg.textContent="";
+          unlock(true);
+        }else{
+          msg.textContent="密码不对哦，再想想 ♥";
+          var card=gate.querySelector(".gate-card");
+          card.classList.remove("gate-shake"); void card.offsetWidth; card.classList.add("gate-shake");
+          pwd.select();
+        }
+      };
+      btn.addEventListener("click",tryPwd);
+      pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") tryPwd(); });
+      setTimeout(function(){ try{ pwd.focus(); }catch(e){} },300);
+    }
+  }
+  /* ---------- 音乐播放器（可切歌） ---------- */
+  var tracks=[
+    {t:"比方说当我遇见你",a:"不再说晚安",src:"bgm.mp3"},
+    {t:"爱情",a:"不再说晚安",src:"track1.mp3"},
+    {t:"Afterglow",a:"不再说晚安 / 不再说早安 / Lumo",src:"track2.mp3"},
+    {t:"Anybody else but you",a:"不再说晚安",src:"track3.mp3"},
+    {t:"晚安",a:"颜人中",src:"track4.mp3"}
+  ];
+  var audio=document.getElementById("bgm"), playBtn=document.getElementById("bgmBtn"),
+      nameEl=document.getElementById("plName");
   audio.volume=0.65;
-  var tipShown=false;
-  function sync(){btn.classList.toggle("playing",!audio.paused);}
-  function showTip(){if(tipShown)return;tipShown=true;tip.classList.add("show");setTimeout(function(){tip.classList.remove("show");},3200);}
-  function play(){var p=audio.play();if(p&&p.then)p.then(function(){sync();showTip();}).catch(function(){sync();});else sync();}
-  btn.addEventListener("click",function(e){e.stopPropagation();if(audio.paused)play();else{audio.pause();sync();}});
-  function kick(){play();document.removeEventListener("pointerdown",kick);document.removeEventListener("keydown",kick);}
-  document.addEventListener("pointerdown",kick);
-  document.addEventListener("keydown",kick);
-  play();
-  sync();
+  var idx=parseInt(localStorage.getItem("bgmIdx")||"0",10);
+  if(!(idx>=0&&idx<tracks.length)) idx=0;
+  var nameTimer=null;
+  function showName(){
+    nameEl.textContent="♪ "+tracks[idx].t+" — "+tracks[idx].a;
+    nameEl.classList.add("show");
+    clearTimeout(nameTimer);
+    nameTimer=setTimeout(function(){ nameEl.classList.remove("show"); },3600);
+  }
+  function syncBtn(){
+    playBtn.classList.toggle("playing",!audio.paused);
+    playBtn.textContent=audio.paused?"♪":"❚❚";
+  }
+  function play(){
+    var p=audio.play();
+    if(p&&p.then) p.then(function(){ syncBtn(); }).catch(function(){ syncBtn(); });
+    else syncBtn();
+  }
+  function load(i,auto){
+    idx=((i%tracks.length)+tracks.length)%tracks.length;
+    localStorage.setItem("bgmIdx",String(idx));
+    audio.src=tracks[idx].src;
+    showName();
+    if(auto) play(); else syncBtn();
+  }
+  document.getElementById("plPrev").addEventListener("click",function(e){ e.stopPropagation(); load(idx-1,!audio.paused); });
+  document.getElementById("plNext").addEventListener("click",function(e){ e.stopPropagation(); load(idx+1,!audio.paused); });
+  playBtn.addEventListener("click",function(e){ e.stopPropagation(); if(audio.paused) play(); else { audio.pause(); syncBtn(); } });
+  audio.addEventListener("ended",function(){ load(idx+1,true); });
+  audio.addEventListener("play",syncBtn);
+  audio.addEventListener("pause",syncBtn);
+  audio.src=tracks[idx].src;
+  showName(); syncBtn();
+  var kicked=false;
+  function kickMusic(){
+    if(kicked) return; kicked=true;
+    play();
+  }
+  document.addEventListener("pointerdown",function(){ kickMusic(); });
+  document.addEventListener("keydown",function(){ kickMusic(); });
+  play(); /* 先试自动播放，被浏览器拦下也没关系，点任意处会开始 */
+  /* ---------- 甜蜜动态（说说） ---------- */
+  var KEY="sweetMoments.v1";
+  function loadPosts(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw===null){
+        var seed=[{id:1,author:"小文",text:"小文与小感的甜蜜日常开张啦 ♥ 以后我们的说说和照片，都记在这里。",imgs:[],ts:new Date("2026-11-29T20:00:00+08:00").getTime()}];
+        localStorage.setItem(KEY,JSON.stringify(seed));
+        return seed;
+      }
+      return JSON.parse(raw)||[];
+    }catch(e){ return []; }
+  }
+  function savePosts(list){
+    try{ localStorage.setItem(KEY,JSON.stringify(list)); return true; }
+    catch(e){ alert("这台设备存满啦，先删几条旧动态，或者少放几张图再试试。"); return false; }
+  }
+  var posts=loadPosts();
+  var listEl=document.getElementById("mmList"), emptyEl=document.getElementById("mmEmpty");
+  function fmt(ts){
+    var d=new Date(ts), p=function(n){ return (n<10?"0":"")+n; };
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
+  function render(){
+    listEl.innerHTML="";
+    emptyEl.style.display=posts.length?"none":"";
+    posts.slice().sort(function(a,b){ return b.ts-a.ts; }).forEach(function(post){
+      var wrap=document.createElement("div"); wrap.className="mm-post";
+      var ava=document.createElement("div"); ava.className="mm-ava"+(post.author==="小感"?" gan":""); ava.textContent=post.author.slice(0,1);
+      var main=document.createElement("div"); main.className="mm-main";
+      var head=document.createElement("div"); head.className="mm-head";
+      var nm=document.createElement("span"); nm.className="mm-name"; nm.textContent=post.author;
+      var tm=document.createElement("span"); tm.className="mm-time"; tm.textContent=fmt(post.ts);
+      var del=document.createElement("button"); del.className="mm-del"; del.type="button"; del.textContent="删除";
+      del.addEventListener("click",function(){
+        if(!confirm("删掉这条动态？")) return;
+        posts=posts.filter(function(x){ return x.id!==post.id; });
+        if(savePosts(posts)) render();
+      });
+      head.appendChild(nm); head.appendChild(tm); head.appendChild(del);
+      main.appendChild(head);
+      if(post.text){
+        var tx=document.createElement("p"); tx.className="mm-text"; tx.textContent=post.text;
+        main.appendChild(tx);
+      }
+      if(post.imgs&&post.imgs.length){
+        var grid=document.createElement("div"); grid.className="mm-imgs";
+        post.imgs.forEach(function(src){
+          var im=document.createElement("img"); im.src=src; im.loading="lazy"; grid.appendChild(im);
+        });
+        main.appendChild(grid);
+      }
+      wrap.appendChild(ava); wrap.appendChild(main);
+      listEl.appendChild(wrap);
+    });
+  }
+  var pendingImgs=[];
+  var fileInput=document.getElementById("mmFiles"), preEl=document.getElementById("mmPre"), cntEl=document.getElementById("mmCount");
+  function refreshPre(){
+    preEl.innerHTML="";
+    pendingImgs.forEach(function(src,i){
+      var im=document.createElement("img"); im.src=src; im.title="点击移除";
+      im.addEventListener("click",function(){ pendingImgs.splice(i,1); refreshPre(); });
+      preEl.appendChild(im);
+    });
+    cntEl.textContent=pendingImgs.length?("已选 "+pendingImgs.length+" 张，点图片可移除"):"";
+  }
+  function fileToDataURL(file,cb){
+    var rd=new FileReader();
+    rd.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=1280, w=img.width, h=img.height, s=Math.min(1,max/Math.max(w,h));
+        var cv=document.createElement("canvas");
+        cv.width=Math.round(w*s); cv.height=Math.round(h*s);
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        cb(cv.toDataURL("image/jpeg",0.82));
+      };
+      img.src=rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+  fileInput.addEventListener("change",function(){
+    var files=Array.prototype.slice.call(fileInput.files||[]).slice(0,9-pendingImgs.length);
+    files.forEach(function(f){ fileToDataURL(f,function(url){ pendingImgs.push(url); refreshPre(); }); });
+    fileInput.value="";
+  });
+  document.getElementById("mmForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var text=document.getElementById("mmText").value.trim();
+    if(!text&&!pendingImgs.length){ alert("写点什么，或者加张图片吧 ♥"); return; }
+    var post={id:Date.now(),author:document.getElementById("mmAuthor").value,text:text,imgs:pendingImgs.slice(),ts:Date.now()};
+    posts.push(post);
+    if(savePosts(posts)){
+      document.getElementById("mmText").value="";
+      pendingImgs=[]; refreshPre();
+      render();
+    }else{
+      posts.pop();
+    }
+  });
+  render();
 })();
 </script>
 </body>
