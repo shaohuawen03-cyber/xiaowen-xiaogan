@@ -88,6 +88,12 @@
         object-fit: cover;
         object-position: center 18%;
       }
+      .hero-art video {
+        animation: heroZoom 18s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+      @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+      @media (prefers-reduced-motion: reduce){ .hero-art video{ animation: none; } }
       .hero-art::after {
         content: ""; position: absolute; inset: 0;
         background: var(--hero-veil);
@@ -411,7 +417,7 @@
     <div class="app-view">
       <header class="hero">
         <div class="hero-art">
-          <video id="heroVideo" src="bg-dynamic.mp4" poster="bg-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+          <video id="heroVideo" src="bg-dynamic.mp4" poster="bg-poster.jpg" autoplay muted loop playsinline preload="auto" x5-video-player-type="h5" x5-playsinline="true"></video>
           <div class="hearts" id="hearts" aria-hidden="true"></div>
         </div>
         <div class="wrap">
@@ -1245,7 +1251,18 @@
 
   /* ---------- PWA ---------- */
   var hv=document.getElementById("heroVideo");
-  if(hv&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){hv.removeAttribute("autoplay");hv.pause();}
+  if(hv){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){hv.removeAttribute("autoplay");hv.pause();}
+    else{
+      var tryHeroPlay=function(){var p=hv.play();if(p&&p.catch){p.catch(function(){});}};
+      tryHeroPlay();
+      document.addEventListener("WeixinJSBridgeReady",tryHeroPlay,false);
+      var heroOnce=function(){tryHeroPlay();document.removeEventListener("touchstart",heroOnce);document.removeEventListener("click",heroOnce);};
+      document.addEventListener("touchstart",heroOnce,{passive:true});
+      document.addEventListener("click",heroOnce);
+      document.addEventListener("visibilitychange",function(){if(!document.hidden)tryHeroPlay();});
+    }
+  }
   if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
 })();
 </script>
