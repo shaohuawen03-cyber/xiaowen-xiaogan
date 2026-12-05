@@ -1123,7 +1123,7 @@
     if(kicked) return; kicked=true;
     play();
   }
-  document.addEventListener("pointerdown",function(){ if(me) kickMusic(); });
+  document.addEventListener("pointerdown",function(e){ if(me&&!(e.target&&e.target.closest&&e.target.closest("#player"))) kickMusic(); });
 
   /* ---------- 甜蜜动态（云端同步） ---------- */
   var listEl=document.getElementById("mmList"), emptyEl=document.getElementById("mmEmpty");
