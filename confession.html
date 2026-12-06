@@ -11,7 +11,9 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;font-family:"Yuanti SC","YouYuan","STYuanti","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(165deg,#ffd9e6,#fff0f5 55%,#ffe0ec);color:#6b4152;overflow:hidden}
-.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;transition:opacity .6s}
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#bgVeil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(165deg,rgba(255,217,230,.55),rgba(255,240,245,.72) 55%,rgba(255,224,236,.6))}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;transition:opacity .6s;z-index:2}
 .gone{opacity:0;pointer-events:none}
 .card{background:rgba(255,255,255,.94);border-radius:26px;padding:34px 28px 26px;box-shadow:0 18px 50px rgba(255,94,138,.35);width:min(92vw,350px)}
 .big-heart{font-size:46px;color:#ff5e8a;animation:beat 1.4s ease-in-out infinite}
@@ -59,6 +61,9 @@ body{margin:0;font-family:"Yuanti SC","YouYuan","STYuanti","PingFang SC","Micros
 </style>
 </head>
 <body>
+<!-- 告白动态壁纸：全屏背景视频 -->
+<video id="bgVideo" src="bg-dynamic.mp4" poster="bg-poster.jpg" autoplay muted loop playsinline preload="auto" x5-video-player-type="h5" x5-playsinline="true"></video>
+<div id="bgVeil"></div>
 
 <!-- 第一幕：密码 -->
 <div class="stage" id="gateStage">
@@ -165,6 +170,21 @@ body{margin:0;font-family:"Yuanti SC","YouYuan","STYuanti","PingFang SC","Micros
   }
   document.getElementById("gateBtn").addEventListener("click",tryGate);
   pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") tryGate(); });
+
+  /* 动态壁纸：微信内自动播（与首页同款逻辑） */
+  var bgv=document.getElementById("bgVideo");
+  if(bgv){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){bgv.removeAttribute("autoplay");bgv.pause();}
+    else{
+      var tryBgPlay=function(){var p=bgv.play();if(p&&p.catch){p.catch(function(){});}};
+      tryBgPlay();
+      document.addEventListener("WeixinJSBridgeReady",tryBgPlay,false);
+      var bgOnce=function(){tryBgPlay();document.removeEventListener("touchstart",bgOnce);document.removeEventListener("click",bgOnce);};
+      document.addEventListener("touchstart",bgOnce,{passive:true});
+      document.addEventListener("click",bgOnce);
+      document.addEventListener("visibilitychange",function(){if(!document.hidden)tryBgPlay();});
+    }
+  }
 
   /* 背景漂浮爱心/花瓣 */
   var bg=document.getElementById("bgCanvas"), bctx=bg.getContext("2d"), parts=[];
