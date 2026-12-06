@@ -1,130 +1,482 @@
-<!doctype html>
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Preconnect & DNS-Prefetch for Speed -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;900&family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;700;900&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Outfit:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&family=Quicksand:wght@500;600;700&family=Rozha+One&display=swap" />
-
-  <!-- Favicon & PWA Assets -->
-  <link rel="icon" type="image/x-icon" href="/xiaowen-xiaogan/space/favicon.ico?v=2" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/xiaowen-xiaogan/space/favicon-16x16.png?v=2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/xiaowen-xiaogan/space/favicon-32x32.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/xiaowen-xiaogan/space/apple-touch-icon.png?v=2" />
-  <link rel="manifest" href="/xiaowen-xiaogan/space/site.webmanifest?v=2" />
-  <meta name="theme-color" content="#1a0515" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="application-name" content="Birthday Bloom" />
-
-  <!-- Core SEO Metadata -->
-  <title>Birthday Bloom | Magical Cinematic Birthday Celebration Website</title>
-  <meta name="description"
-    content="Experience a breathtaking, cinematic birthday celebration website with physics animations, emotional storytelling, custom photo galleries, and festive interactions crafted with love." />
-  <meta name="keywords"
-    content="birthday website, animated birthday website, birthday surprise, romantic birthday website, cinematic birthday celebration, birthday bloom, naboraj sarkar, birthday gift website, 3d cake cutting online, virtual birthday card, personalized birthday wishes" />
-  <meta name="author" content="Naboraj Sarkar" />
-  <meta name="version" content="3.1.0" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="rating" content="General" />
-  <meta name="distribution" content="Global" />
-  <meta name="revisit-after" content="7 days" />
-  <link rel="canonical" href="https://birthday-bloom.vercel.app/" />
-  
-  <!-- Multilingual Hreflang Tags for International SEO -->
-  <link rel="alternate" hreflang="x-default" href="https://birthday-bloom.vercel.app/" />
-  <link rel="alternate" hreflang="en" href="https://birthday-bloom.vercel.app/?lang=en" />
-  <link rel="alternate" hreflang="bn" href="https://birthday-bloom.vercel.app/?lang=bn" />
-  <link rel="alternate" hreflang="hi" href="https://birthday-bloom.vercel.app/?lang=hi" />
-  <link rel="alternate" hreflang="fr" href="https://birthday-bloom.vercel.app/?lang=fr" />
-
-  <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
-  <meta property="og:title" content="A Magical Birthday Surprise Just For You ✨ — Birthday Bloom" />
-  <meta property="og:description"
-    content="A handcrafted cinematic birthday celebration featuring emotional storytelling, interactive memories, and magical animations." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Birthday Bloom" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="hi_IN" />
-  <meta property="og:locale:alternate" content="bn_BD" />
-  <meta property="og:locale:alternate" content="fr_FR" />
-  <meta property="og:image" content="https://birthday-bloom.vercel.app/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Birthday Bloom Magical Celebration Preview" />
-  <meta property="og:url" content="https://birthday-bloom.vercel.app/" />
-
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="A Magical Birthday Surprise Just For You ✨" />
-  <meta name="twitter:description"
-    content="Experience a heartfelt, cinematic birthday celebration with interactive moments, romantic styling, and celebration effects." />
-  <meta name="twitter:image" content="https://birthday-bloom.vercel.app/og-image.jpg" />
-  <meta name="twitter:image:alt" content="Birthday Bloom Celebration Preview" />
-  <meta name="twitter:site" content="@NSGAMMING699" />
-  <meta name="twitter:creator" content="@NSGAMMING699" />
-
-  <!-- JSON-LD Structured Data for Rich Search Results (Schema.org) -->
-  <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://birthday-bloom.vercel.app/#website","url":"https://birthday-bloom.vercel.app/","name":"Birthday Bloom","alternateName":["Birthday Bloom Celebration","Birthday Bloom Web App"],"description":"A magical cinematic birthday celebration website with physics animations, emotional storytelling, custom photo galleries, and festive interactions.","inLanguage":["en","bn","hi","fr"],"publisher":{"@type":"Person","name":"Naboraj Sarkar","url":"https://github.com/naborajs"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://birthday-bloom.vercel.app/?name={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebApplication","@id":"https://birthday-bloom.vercel.app/#webapp","name":"Birthday Bloom","url":"https://birthday-bloom.vercel.app/","description":"A cinematic, emotional birthday celebration web application featuring physics animations, romantic storytelling, custom photo galleries, 3D cake cutting, and interactive fireworks.","applicationCategory":"EntertainmentApplication","genre":"Celebration & Entertainment","operatingSystem":"All","browserRequirements":"Requires JavaScript. Requires HTML5 Canvas and WebGL support for 3D physics and visual effects.","softwareVersion":"3.1.0","inLanguage":["en","bn","hi","fr"],"featureList":["3D Interactive Cake Cutting with WebGL physics","Canvas 2D Particle & Fireworks simulation","Multilingual localization in English, Bengali, Hindi, and French","10+ Emotional Relationship archetypes with custom narratives","Interactive Photo Gallery and Memory Lane","Music and Sound Effects Manager with Haptic feedback","Personalized Secret Passcode protection","1-Click Social Sharing and custom referral links"],"screenshot":"https://birthday-bloom.vercel.app/og-image.jpg","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","ratingCount":"320","bestRating":"5","worstRating":"1"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Naboraj Sarkar","url":"https://github.com/naborajs"}},{"@type":"FAQPage","@id":"https://birthday-bloom.vercel.app/#faq","mainEntity":[{"@type":"Question","name":"What is Birthday Bloom?","acceptedAnswer":{"@type":"Answer","text":"Birthday Bloom is an open-source, cinematic, emotional birthday celebration web experience featuring 3D cake cutting physics, canvas fireworks, photo and video galleries, and heartfelt storytelling."}},{"@type":"Question","name":"How do I create a personalized birthday surprise website?","acceptedAnswer":{"@type":"Answer","text":"You can personalize Birthday Bloom instantly by adding URL parameters (such as ?name=Sophia&rel=partner&lang=en) or configuring 53 custom environment variables without editing codebase files."}},{"@type":"Question","name":"Is Birthday Bloom free and open source?","acceptedAnswer":{"@type":"Answer","text":"Yes, Birthday Bloom is 100% free and open source under the MIT License on GitHub."}},{"@type":"Question","name":"What features are included in the birthday celebration?","acceptedAnswer":{"@type":"Answer","text":"Features include 3D WebGL cake cutting, canvas fireworks, photo & video albums, 10+ relationship archetypes (partner, friend, family), multilingual support (English, Bengali, Hindi, French), birthday trivia quiz, and secret passcode protection."}},{"@type":"Question","name":"Can I add custom photos, videos, and music to the birthday surprise?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can configure custom photos with captions, YouTube video memories, background soundtracks, and interactive sound effects."}},{"@type":"Question","name":"Does Birthday Bloom work on mobile devices?","acceptedAnswer":{"@type":"Answer","text":"Yes, Birthday Bloom is fully responsive and optimized for mobile devices with touch gesture slicing, haptic vibrations, and smooth 60fps animations."}}]},{"@type":"HowTo","@id":"https://birthday-bloom.vercel.app/#howto","name":"How to Create a Personalized Birthday Surprise Website with Birthday Bloom","description":"Step-by-step guide to generating a cinematic birthday website surprise for someone special in seconds.","step":[{"@type":"HowToStep","name":"Choose Name & Relationship","text":"Enter the recipient's name and choose their relationship archetype (partner, friend, brother, sister, mother, father, etc.)."},{"@type":"HowToStep","name":"Select Language","text":"Select your preferred language among English, Bengali, Hindi, or French for culturally authentic narratives."},{"@type":"HowToStep","name":"Customize Celebration Elements","text":"Optionally configure custom photos, memories, passcodes, or personalized letters."},{"@type":"HowToStep","name":"Share the Celebration Link","text":"Copy the generated personalized URL or share directly via WhatsApp, Twitter, Telegram, or Facebook."}]},{"@type":"BreadcrumbList","@id":"https://birthday-bloom.vercel.app/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://birthday-bloom.vercel.app/"},{"@type":"ListItem","position":2,"name":"Templates","item":"https://birthday-bloom.vercel.app/?template=romantic"},{"@type":"ListItem","position":3,"name":"Celebrations","item":"https://birthday-bloom.vercel.app/?relationship=partner"}]}]}
-  </script>
-
-  <!-- Open Source & AI Discovery -->
-  <meta name="source" content="https://github.com/naborajs/birthday-bloom" />
-  <meta name="repository" content="https://github.com/naborajs/birthday-bloom" />
-  <link rel="help" title="Source Code" href="https://github.com/naborajs/birthday-bloom" />
-  <link rel="documentation" title="Official Documentation" href="https://naborajs.me/projects/birthday-bloom/docs" />
-  <script type="module" crossorigin src="/xiaowen-xiaogan/space/index.DJaPaT2S.js"></script>
-  <link rel="modulepreload" crossorigin href="/xiaowen-xiaogan/space/rolldown-runtime.hePW80VL.js">
-  <link rel="modulepreload" crossorigin href="/xiaowen-xiaogan/space/framer-motion.HvqmWQ-B.js">
-  <link rel="modulepreload" crossorigin href="/xiaowen-xiaogan/space/radix-ui.Bol2RmFP.js">
-  <link rel="modulepreload" crossorigin href="/xiaowen-xiaogan/space/vendor.DIB9rvjz.js">
-  <link rel="modulepreload" crossorigin href="/xiaowen-xiaogan/space/templates.AXkZWvYM.js">
-  <link rel="stylesheet" crossorigin href="/xiaowen-xiaogan/space/index.jNV9ArOo.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>小文 ♥ 小感 · 3D 生日空间</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#1a1420; font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  .hud { position:fixed; left:0; right:0; top:0; padding:14px 16px 0; pointer-events:none; z-index:5; text-align:center; }
+  .hud h1 { color:#fff; font-size:22px; letter-spacing:2px; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+  .hud h1 b { color:#ffb3c8; }
+  .hud p { color:rgba(255,255,255,.85); font-size:12px; margin-top:4px; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+  .bar { position:fixed; left:50%; transform:translateX(-50%); bottom:18px; display:flex; gap:10px; z-index:5; flex-wrap:wrap; justify-content:center; width:96%; }
+  .bar button { pointer-events:auto; border:none; border-radius:999px; padding:11px 18px; font-size:15px; font-weight:600; color:#fff;
+    background:linear-gradient(135deg,#ff7aa2,#ff9ebb); box-shadow:0 4px 16px rgba(255,122,162,.45); cursor:pointer; }
+  .bar button.ghost { background:rgba(255,255,255,.16); backdrop-filter:blur(6px); box-shadow:0 4px 14px rgba(0,0,0,.25); }
+  .bar button:active { transform:scale(.96); }
+  .modal { position:fixed; inset:0; z-index:10; display:none; align-items:center; justify-content:center; background:rgba(20,10,20,.55); backdrop-filter:blur(4px); padding:20px; }
+  .modal.open { display:flex; }
+  .card { background:#fff8f6; border-radius:18px; max-width:520px; width:100%; max-height:82vh; overflow:auto; padding:26px 24px; box-shadow:0 20px 60px rgba(0,0,0,.4); position:relative; }
+  .card h2 { color:#e85d8a; font-size:20px; margin-bottom:12px; text-align:center; }
+  .card p { color:#5a4550; font-size:15px; line-height:1.9; white-space:pre-line; }
+  .card img { width:100%; border-radius:12px; display:block; }
+  .card .cap { text-align:center; color:#a08a94; font-size:13px; margin-top:10px; }
+  .close { position:absolute; top:10px; right:14px; border:none; background:none; font-size:24px; color:#c09aa8; cursor:pointer; }
+  #banner { position:fixed; left:50%; top:38%; transform:translate(-50%,-50%) scale(.8); z-index:8; text-align:center; opacity:0; pointer-events:none; transition:all .5s ease; }
+  #banner.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #banner .big { font-size:34px; font-weight:800; color:#fff; text-shadow:0 0 24px #ff7aa2,0 4px 18px rgba(0,0,0,.5); letter-spacing:3px; }
+  #banner .sub { font-size:15px; color:#ffe3ec; margin-top:8px; text-shadow:0 2px 10px rgba(0,0,0,.6); }
+  .confetti { position:fixed; top:-12px; z-index:9; pointer-events:none; border-radius:2px; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:.9; } }
+  #toast { position:fixed; left:50%; bottom:84px; transform:translateX(-50%) translateY(20px); z-index:8; background:rgba(30,16,28,.85); color:#fff;
+    padding:10px 20px; border-radius:999px; font-size:14px; opacity:0; transition:all .35s ease; pointer-events:none; max-width:88vw; text-align:center; }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
 </head>
-
 <body>
-  <div id="root"></div>
+<div id="app"></div>
+<div class="hud">
+  <h1>小文 <b>♥</b> 小感 · 3D 生日空间</h1>
+  <p>拖动旋转 · 滚轮缩放 · 点一点蛋糕、礼物和照片墙</p>
+</div>
+<div id="banner"><div class="big">🎂 生日快乐，小感！</div><div class="sub">愿望已经许好了 · 1 月 14 日 · 我们慢慢走很久很久</div></div>
+<div id="toast"></div>
+<div class="bar">
+  <button id="btnCake">🎂 吹蜡烛</button>
+  <button id="btnGift">🎁 开礼物</button>
+  <button id="btnDice">🎲 掷骰子</button>
+  <button id="btnMusic" class="ghost">🎵 音乐</button>
+</div>
 
-  <!-- Crawlable Semantic Fallback for Non-JS Search Engine Bots -->
-  <noscript>
-    <div style="font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; color: #fff; background: #1a0515; border-radius: 16px;">
-      <h1>Birthday Bloom | Magical Cinematic Birthday Celebration Website</h1>
-      <p>
-        Experience a breathtaking, cinematic birthday celebration website with physics animations, emotional storytelling, custom photo galleries, 3D WebGL cake cutting, and festive interactions crafted with love.
-      </p>
-      <h2>Key Features</h2>
-      <ul>
-        <li><strong>3D Interactive Cake Cutting:</strong> Slice realistic virtual cakes with physics-based knife animations.</li>
-        <li><strong>Multilingual Narratives:</strong> Culturally authentic letters and wishes in English, Bengali, Hindi, and French.</li>
-        <li><strong>10+ Relationship Archetypes:</strong> Tailored journeys for Partner, Best Friend, Family, Brother, Sister, Mother, Father, and Mentors.</li>
-        <li><strong>Memory Lane & Photo Gallery:</strong> Polaroid-style photo galleries and video memory carousels.</li>
-        <li><strong>Festive Celebrations:</strong> Interactive confetti cannons, fireworks, sound effects, and secret gift reveals.</li>
-      </ul>
-      <h2>Create Your Personalized Surprise</h2>
-      <p>
-        Share personalized links instantly:
-        <br />
-        • <a href="https://birthday-bloom.vercel.app/?template=romantic" style="color: #ff6b6b;">Romantic Birthday Template</a>
-        <br />
-        • <a href="https://birthday-bloom.vercel.app/?template=fun" style="color: #ffd166;">Fun & Energetic Friend Celebration</a>
-        <br />
-        • <a href="https://birthday-bloom.vercel.app/?relationship=family" style="color: #06d6a0;">Family Celebration Template</a>
-      </p>
-      <p>
-        Official Documentation: <a href="https://naborajs.me/projects/birthday-bloom/docs" style="color: #ff6b6b;">Birthday Bloom Docs (38 Guides)</a> | Open source on <a href="https://github.com/naborajs/birthday-bloom" style="color: #ff6b6b;">GitHub</a>. Created by Naboraj Sarkar.
-      </p>
-    </div>
-  </noscript>
+<div class="modal" id="letterModal">
+  <div class="card">
+    <button class="close" data-close="letterModal">×</button>
+    <h2>给小感的一封信 💌</h2>
+    <p>亲爱的小感：
 
+都说恋爱要从一束花和正式的告白开始，而我想先把这个小空间送给你。
+
+从 11 月 29 日到今天，每一天都因为你变得具体又明亮。我知道你说过，发展得有点浓烈，要慢一点点——好，我听你的。我们就按你的节奏，一天一天，慢慢走很久很久。
+
+这里放了我们的歌、我们的画，还有我想陪你一起吹的蜡烛。许个愿吧，小感。
+
+永远站在你这边的，
+小文</p>
+  </div>
+</div>
+
+<div class="modal" id="photoModal">
+  <div class="card">
+    <button class="close" data-close="photoModal">×</button>
+    <img id="photoImg" src="" alt="">
+    <div class="cap" id="photoCap"></div>
+  </div>
+</div>
+
+<audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- renderer / scene / camera ---------- */
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x241a2e);
+scene.fog = new THREE.Fog(0x241a2e, 18, 34);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(7.2, 5.2, 8.6);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.0, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 3.5;
+controls.maxDistance = 15;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.55;
+renderer.domElement.addEventListener('pointerdown', () => controls.autoRotate = false, { once:true });
+
+/* ---------- lights ---------- */
+scene.add(new THREE.AmbientLight(0xffe8dd, 0.55));
+const key = new THREE.DirectionalLight(0xfff1dd, 1.5);
+key.position.set(4, 8, 5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -8; key.shadow.camera.right = 8;
+key.shadow.camera.top = 8; key.shadow.camera.bottom = -8;
+scene.add(key);
+const lampLight = new THREE.PointLight(0xffc98a, 18, 9, 1.6);
+lampLight.position.set(-4.6, 2.6, -3.4); scene.add(lampLight);
+const windowLight = new THREE.PointLight(0x8fb4ff, 10, 10, 1.8);
+windowLight.position.set(0, 2.4, -3.2); scene.add(windowLight);
+
+/* ---------- canvas texture helpers ---------- */
+function canvasTex(w, h, draw, rx=1, ry=1){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+const woodTex = canvasTex(512, 512, (g,w,h)=>{
+  const tones = ['#a97c50','#b0825a','#9c744a','#b58a62'];
+  for (let r=0;r<8;r++){
+    g.fillStyle = tones[r%4]; g.fillRect(0, r*64, w, 64);
+    g.strokeStyle = 'rgba(90,55,25,.35)'; g.lineWidth = 2;
+    g.strokeRect(-2, r*64, w+4, 64);
+    g.strokeStyle = 'rgba(120,80,40,.18)'; g.lineWidth = 1;
+    for (let i=0;i<6;i++){ const y=r*64+8+i*9; g.beginPath(); g.moveTo(0,y);
+      g.bezierCurveTo(w*0.3,y+3, w*0.6,y-3, w, y+2); g.stroke(); }
+  }
+}, 3, 2.4);
+const cityTex = canvasTex(1024, 512, (g,w,h)=>{
+  const sky = g.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,'#0b1030'); sky.addColorStop(.55,'#1c2a55'); sky.addColorStop(1,'#3a2a55');
+  g.fillStyle = sky; g.fillRect(0,0,w,h);
+  for (let i=0;i<140;i++){ g.fillStyle = `rgba(255,255,255,${.3+Math.random()*.7})`;
+    g.fillRect(Math.random()*w, Math.random()*h*.5, 1.6, 1.6); }
+  const moon = g.createRadialGradient(w*.82, h*.18, 4, w*.82, h*.18, 60);
+  moon.addColorStop(0,'rgba(255,244,200,1)'); moon.addColorStop(.25,'rgba(255,244,200,.85)'); moon.addColorStop(1,'rgba(255,244,200,0)');
+  g.fillStyle = moon; g.fillRect(0,0,w,h);
+  g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(w*.82, h*.18, 22, 0, 7); g.fill();
+  let x = 0;
+  while (x < w){
+    const bw = 46 + Math.random()*70, bh = 90 + Math.random()*220;
+    g.fillStyle = ['#141a33','#10142a','#181d38'][Math.floor(Math.random()*3)];
+    g.fillRect(x, h-bh, bw, bh);
+    for (let wy=h-bh+10; wy<h-8; wy+=16)
+      for (let wx=x+6; wx<x+bw-6; wx+=13)
+        if (Math.random()<.42){ g.fillStyle = Math.random()<.8 ? '#ffd978' : '#9fd8ff'; g.fillRect(wx, wy, 5, 7); }
+    x += bw + 4;
+  }
+  g.fillStyle = '#2a1a3a'; g.fillRect(w*.44, h-300, 14, 300);
+  g.fillStyle = '#ff5a6e'; g.beginPath(); g.arc(w*.44+7, h-306, 5, 0, 7); g.fill();
+});
+const rugTex = canvasTex(512, 512, (g,w,h)=>{
+  const rings = ['#f7c9d8','#fdeef2','#f2a9c0','#fdeef2','#e98aa9','#fdeef2'];
+  rings.forEach((c,i)=>{ g.fillStyle = c; g.beginPath(); g.arc(256,256,256-i*42,0,7); g.fill(); });
+  g.fillStyle = '#e85d8a'; g.font = 'bold 44px sans-serif'; g.textAlign='center';
+  g.fillText('♥', 256, 272);
+});
+
+/* ---------- room shell ---------- */
+const M = {
+  floor: new THREE.MeshStandardMaterial({ map:woodTex, roughness:.85 }),
+  wall:  new THREE.MeshStandardMaterial({ color:0xf6e8dc, roughness:.95 }),
+  wallL: new THREE.MeshStandardMaterial({ color:0xefe0d2, roughness:.95 }),
+  wood:  new THREE.MeshStandardMaterial({ color:0x8a5a34, roughness:.7 }),
+  woodD: new THREE.MeshStandardMaterial({ color:0x6e4525, roughness:.7 }),
+  cream: new THREE.MeshStandardMaterial({ color:0xfff6ec, roughness:.9 }),
+  pink:  new THREE.MeshStandardMaterial({ color:0xf7a8c0, roughness:.8 }),
+  gold:  new THREE.MeshStandardMaterial({ color:0xe8b45a, roughness:.5, metalness:.35 }),
+};
+function box(w,h,d,mat,x=0,y=0,z=0,parent=scene,shadow=true){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+  m.position.set(x,y,z); m.castShadow = shadow; m.receiveShadow = true;
+  parent.add(m); return m;
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 9), M.floor);
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+// back wall with a real window opening (front side stays open, dollhouse view)
+box(12, .78, .18, M.wall, 0, .39, -4.5, scene, false);             // back wall bottom strip
+box(12, .76, .18, M.wall, 0, 3.62, -4.5, scene, false);            // back wall top strip
+box(2.6, 2.46, .18, M.wall, -4.7, 2.01, -4.5, scene, false);       // back wall left segment
+box(2.6, 2.46, .18, M.wall, 4.7, 2.01, -4.5, scene, false);        // back wall right segment
+box(.18, 4, 9, M.wallL, -6, 2, 0, scene, false);                   // left wall
+// window glass: night city, just outside the opening
+const city = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 2.4),
+  new THREE.MeshBasicMaterial({ map:cityTex }));
+city.position.set(0, 2, -5.0); scene.add(city);
+// window frame
+box(7.0,.12,.24,M.woodD,0,3.24,-4.5); box(7.0,.12,.24,M.woodD,0,.78,-4.5);
+box(.12,2.58,.24,M.woodD,-3.44,2,-4.5); box(.12,2.58,.24,M.woodD,3.44,2,-4.5);
+box(.08,2.4,.2,M.woodD,0,2,-4.5); box(6.8,.08,.2,M.woodD,0,2,-4.5);
+// baseboards
+box(12,.22,.06,new THREE.MeshStandardMaterial({color:0xffffff}),0,.11,-4.4,scene,false);
+
+/* ---------- rug + low table + cake + gifts ---------- */
+const rug = new THREE.Mesh(new THREE.CircleGeometry(2.3, 48),
+  new THREE.MeshStandardMaterial({ map:rugTex, roughness:.95 }));
+rug.rotation.x = -Math.PI/2; rug.position.set(0, .012, .4); rug.receiveShadow = true; scene.add(rug);
+
+const table = new THREE.Group(); table.position.set(0, 0, .4); scene.add(table);
+const top = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, .09, 40), M.wood);
+top.position.y = .52; top.castShadow = top.receiveShadow = true; table.add(top);
+for (const [x,z] of [[-.8,-.5],[.8,-.5],[-.8,.5],[.8,.5]])
+  box(.09,.52,.09,M.woodD,x,.26,z,table);
+// cake (3 tiers)
+const cake = new THREE.Group(); cake.position.set(-.28, .57, -.1); cake.userData.action = 'cake'; table.add(cake);
+const tierCols = [0xfff2f6, 0xf7a8c0, 0xfff2f6];
+[.62,.48,.34].forEach((r,i)=>{
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .2, 32),
+    new THREE.MeshStandardMaterial({ color:tierCols[i], roughness:.6 }));
+  t.position.y = .1 + i*.2; t.castShadow = true; cake.add(t);
+});
+const flames = [];
+for (let i=0;i<5;i++){
+  const a = (i/5) * Math.PI*2;
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.16,8),
+    new THREE.MeshStandardMaterial({ color:0xffd9a0 }));
+  c.position.set(Math.cos(a)*.2, .78, Math.sin(a)*.2); cake.add(c);
+  const f = new THREE.Mesh(new THREE.ConeGeometry(.035,.11,10),
+    new THREE.MeshBasicMaterial({ color:0xffb340 }));
+  f.position.set(Math.cos(a)*.2, .9, Math.sin(a)*.2); cake.add(f); flames.push(f);
+}
+const cakeLight = new THREE.PointLight(0xffb060, 6, 3, 1.8);
+cakeLight.position.set(-.28, 1.5, .3); scene.add(cakeLight);
+// gifts
+const giftCols = [0xff8fab, 0xf2c14e, 0x8fd0b0];
+[[.55,.25],[.72,-.28],[.42,-.42]].forEach(([x,z],i)=>{
+  const g = new THREE.Group(); g.position.set(x,.57,z); g.userData.action='gift'; table.add(g);
+  const s = .3 - i*.03;
+  box(s,s,s,new THREE.MeshStandardMaterial({ color:giftCols[i], roughness:.6 }),0,s/2,0,g);
+  box(s*1.02,.04,s*1.02,M.gold,0,s/2,0,g);
+  box(.04,s*1.02,s*1.02,M.gold,0,s/2,0,g);
+  box(s*.35,.05,s*.35,M.gold,0,s+.02,0,g);
+});
+// cushions
+function cushion(x,z,color,ry){
+  const c = box(.62,.2,.62,new THREE.MeshStandardMaterial({color,roughness:.95}),x,.1,z);
+  c.rotation.y = ry; c.rotation.z = .06; return c;
+}
+cushion(-1.75, 1.5, 0xf2a9c0, .4); cushion(1.8, 1.35, 0x9fc98f, -.5); cushion(-.4, 2.15, 0xf7d774, .9);
+// dice (nod to the birthday-Monopoly in the video)
+const diceTex = canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle='#fffdf8'; g.fillRect(0,0,w,h);
+  g.fillStyle='#e85d8a';
+  const pip=(x,y)=>{ g.beginPath(); g.arc(x,y,22,0,7); g.fill(); };
+  pip(64,64); pip(192,64); pip(128,128); pip(64,192); pip(192,192);
+});
+const dice = new THREE.Mesh(new THREE.BoxGeometry(.3,.3,.3),
+  new THREE.MeshStandardMaterial({ map:diceTex, roughness:.4 }));
+dice.position.set(.62,.72,.62); dice.castShadow = true; dice.userData.action='dice';
+table.add(dice);
+
+/* ---------- desk + monitor + chair (back-left) ---------- */
+const desk = new THREE.Group(); desk.position.set(-4.3, 0, -3.6); scene.add(desk);
+box(2.6,.08,1.1,M.wood,0,.78,0,desk);
+box(.08,.78,.9,M.woodD,-1.2,.39,0,desk); box(.08,.78,.9,M.woodD,1.2,.39,0,desk);
+const monitor = box(.95,.6,.05,new THREE.MeshStandardMaterial({color:0x22222c}),0,1.25,0,desk);
+const loader = new THREE.TextureLoader();
+const screenTex = loader.load('./photos/01-wallpaper.jpg');
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(.88,.52),
+  new THREE.MeshBasicMaterial({ map:screenTex }));
+screen.position.set(0,1.25,.035); desk.add(screen);
+box(.3,.04,.2,M.woodD,0,.98,0,desk);
+box(.9,.03,.35,new THREE.MeshStandardMaterial({color:0xf0e8e0}),0,.84,.28,desk);
+const chair = new THREE.Group(); chair.position.set(-4.3,0,-2.4); chair.rotation.y = Math.PI; scene.add(chair);
+box(.55,.08,.55,M.woodD,0,.45,0,chair);
+box(.55,.6,.07,M.woodD,0,.85,-.26,chair);
+[[-.24,-.24],[.24,-.24],[-.24,.24],[.24,.24]].forEach(([x,z])=>box(.06,.45,.06,M.woodD,x,.225,z,chair));
+
+/* ---------- shelf + books + plant (back wall) ---------- */
+box(2.2,.06,.4,M.wood,3.2,2.2,-4.3);
+[[0xe85d8a,.14],[0xf2c14e,.11],[0x8fb4d8,.16],[0x9fc98f,.12]].forEach(([c,w],i)=>{
+  box(w,.34,.26,new THREE.MeshStandardMaterial({color:c,roughness:.7}),2.55+i*.3,2.4,-4.3);
+});
+function plant(x,z,s=1){
+  const g = new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s); scene.add(g);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(.22,.16,.3,20),
+    new THREE.MeshStandardMaterial({color:0xc97b4a,roughness:.8}));
+  pot.position.y=.15; pot.castShadow=true; g.add(pot);
+  for (let i=0;i<5;i++){
+    const leaf = new THREE.Mesh(new THREE.ConeGeometry(.09,.5,8),
+      new THREE.MeshStandardMaterial({color:0x4f9a55,roughness:.8}));
+    const a=i/5*Math.PI*2;
+    leaf.position.set(Math.cos(a)*.09,.55,Math.sin(a)*.09);
+    leaf.rotation.set(Math.sin(a)*.35,0,Math.cos(a)*.35); leaf.castShadow=true; g.add(leaf);
+  }
+}
+plant(-5.3,-3.9,1.2); plant(5.3,-3.9,1.0); plant(3.9,2.6,.9);
+
+/* ---------- floor lamp ---------- */
+const lamp = new THREE.Group(); lamp.position.set(-4.9,0,-3.2); scene.add(lamp);
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.4,12), M.woodD);
+pole.position.y=1.2; pole.castShadow=true; lamp.add(pole);
+const shade = new THREE.Mesh(new THREE.ConeGeometry(.42,.5,24,1,true),
+  new THREE.MeshStandardMaterial({color:0xffe2b0, emissive:0xffc98a, emissiveIntensity:.7, side:THREE.DoubleSide}));
+shade.position.y=2.5; lamp.add(shade);
+
+/* ---------- photo frames + poster ---------- */
+const photos = [
+  { src:'./photos/02-xiaowen.jpg', cap:'小文' },
+  { src:'./photos/03-xiaogan.jpg', cap:'小感' },
+  { src:'./photos/04-qinqin.jpg', cap:'贴紧亲亲' },
+  { src:'./photos/05-tiejin.png', cap:'贴贴' },
+  { src:'./photos/06-jizhang.png', cap:'击掌约定' },
+  { src:'./photos/01-wallpaper.jpg', cap:'我们的聊天背景' },
+];
+const clickables = [cake, dice];
+photos.forEach((p,i)=>{
+  const tex = loader.load(p.src);
+  const frame = new THREE.Group();
+  const back = i < 3;
+  frame.position.set(back ? -2.2+i*2.2 : -5.88, back ? 2.6 : 2.4, back ? -4.38 : -2.2+i*2.2);
+  if (!back) frame.rotation.y = Math.PI/2;
+  scene.add(frame);
+  box(.9,.9,.05,M.woodD,0,0,0,frame);
+  const img = new THREE.Mesh(new THREE.PlaneGeometry(.78,.78),
+    new THREE.MeshBasicMaterial({ map:tex }));
+  img.position.z = .035; img.userData.action='photo'; img.userData.photo=i;
+  frame.add(img); clickables.push(img);
+});
+const posterTex = loader.load('./photos/01-wallpaper.jpg');
+const poster = new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.9),
+  new THREE.MeshStandardMaterial({ map:posterTex, roughness:.85 }));
+poster.position.set(5.0, 1.9, -4.38); poster.castShadow = true;
+scene.add(poster);
+box(1.65,2.05,.05,M.woodD,5.0,1.9,-4.42);
+
+/* ---------- fireworks (outside the window) ---------- */
+const bursts = [];
+function firework(x,y,z,big=false){
+  const n = big ? 90 : 45;
+  const pos = new Float32Array(n*3), vel = [];
+  for (let i=0;i<n;i++){
+    pos[i*3]=x; pos[i*3+1]=y; pos[i*3+2]=z;
+    const th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), sp=(big?3.2:2.2)*(0.5+Math.random());
+    vel.push(new THREE.Vector3(Math.sin(ph)*Math.cos(th)*sp, Math.cos(ph)*sp, Math.sin(ph)*Math.sin(th)*sp));
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const mat = new THREE.PointsMaterial({ color:new THREE.Color().setHSL(Math.random(),.85,.65), size:.09, transparent:true, opacity:1 });
+  const pts = new THREE.Points(geo, mat); scene.add(pts);
+  bursts.push({ pts, vel, life:1 });
+}
+function updateBursts(dt){
+  for (let i=bursts.length-1;i>=0;i--){
+    const b = bursts[i]; b.life -= dt*.7;
+    const arr = b.pts.geometry.attributes.position.array;
+    for (let j=0;j<b.vel.length;j++){
+      b.vel[j].y -= 2.2*dt;
+      arr[j*3]+=b.vel[j].x*dt; arr[j*3+1]+=b.vel[j].y*dt; arr[j*3+2]+=b.vel[j].z*dt;
+    }
+    b.pts.geometry.attributes.position.needsUpdate = true;
+    b.pts.material.opacity = Math.max(0, b.life);
+    if (b.life<=0){ scene.remove(b.pts); b.pts.geometry.dispose(); b.pts.material.dispose(); bursts.splice(i,1); }
+  }
+}
+setInterval(()=>{ if (Math.random()<.6) firework(-2.5+Math.random()*5, 2.2+Math.random()*2.2, -5.8-Math.random()*1.5); }, 4200);
+
+/* ---------- confetti ---------- */
+function confetti(){
+  const colors = ['#ff7aa2','#ffd166','#8fd0b0','#9fb8ff','#fff'];
+  for (let i=0;i<90;i++){
+    const d = document.createElement('div');
+    d.className='confetti';
+    d.style.left = Math.random()*100+'vw';
+    d.style.background = colors[i%5];
+    d.style.width = 6+Math.random()*8+'px'; d.style.height = 8+Math.random()*8+'px';
+    d.style.animationDuration = 2.2+Math.random()*1.8+'s';
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(), 4500);
+  }
+}
+
+/* ---------- interactions ---------- */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>toast.classList.remove('show'), 3200);
+}
+const diceMsgs = ['再陪你过一百个生日 🎂','今晚的星星都为你亮 ✨','慢一点也没关系，我都在 🐾','这局大富翁，你赢了 🎲','愿望都会实现 💫','小文永远站你这边 ♥'];
+let candlesLit = true;
+function blowCandles(){
+  if (!candlesLit){ showToast('蜡烛已经吹灭啦，愿望正在实现中 ✨'); return; }
+  candlesLit = false;
+  flames.forEach(f=>f.visible=false);
+  cakeLight.intensity = 0;
+  for (let k=0;k<4;k++) setTimeout(()=>firework(-2.5+Math.random()*5, 2.5+Math.random()*2.5, -5.5-Math.random()*1.5, true), k*220);
+  confetti();
+  document.getElementById('banner').classList.add('show');
+  setTimeout(()=>document.getElementById('banner').classList.remove('show'), 5200);
+}
+function rollDice(){
+  const target = Math.floor(Math.random()*6);
+  const start = performance.now(), dur = 900;
+  const from = dice.rotation.clone();
+  const to = new THREE.Euler(from.x + Math.PI*2*(2+Math.random()), from.y + Math.PI*2*(2+Math.random()), 0);
+  (function anim(t){
+    const p = Math.min(1,(t-start)/dur), e = 1-Math.pow(1-p,3);
+    dice.rotation.x = from.x+(to.x-from.x)*e;
+    dice.rotation.y = from.y+(to.y-from.y)*e;
+    dice.position.y = .72 + Math.sin(p*Math.PI)*.5;
+    if (p<1) requestAnimationFrame(anim);
+    else { dice.position.y=.72; showToast('🎲 '+diceMsgs[target]); }
+  })(start);
+}
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+function pick(e){
+  ptr.x = (e.clientX/innerWidth)*2-1; ptr.y = -(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(clickables, true);
+  if (!hits.length) return;
+  let o = hits[0].object;
+  while (o && !o.userData.action) o = o.parent;
+  if (!o) return;
+  const a = o.userData.action;
+  if (a==='cake') blowCandles();
+  else if (a==='gift') openModal('letterModal');
+  else if (a==='dice') rollDice();
+  else if (a==='photo') openPhoto(o.userData.photo);
+}
+let downAt = 0;
+renderer.domElement.addEventListener('pointerdown', e=>{ downAt = performance.now(); });
+renderer.domElement.addEventListener('pointerup', e=>{
+  if (performance.now()-downAt < 250) pick(e);
+});
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('open'); }));
+function openPhoto(i){
+  document.getElementById('photoImg').src = photos[i].src;
+  document.getElementById('photoCap').textContent = photos[i].cap;
+  openModal('photoModal');
+}
+document.getElementById('btnCake').onclick = blowCandles;
+document.getElementById('btnGift').onclick = ()=>openModal('letterModal');
+document.getElementById('btnDice').onclick = rollDice;
+const bgm = document.getElementById('bgm');
+document.getElementById('btnMusic').onclick = function(){
+  if (bgm.paused){ bgm.play().catch(()=>showToast('点一下页面再试试音乐 🎵')); this.textContent='⏸ 音乐'; }
+  else { bgm.pause(); this.textContent='🎵 音乐'; }
+};
+
+/* ---------- loop ---------- */
+const clock = new THREE.Clock();
+function loop(){
+  requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  if (candlesLit) flames.forEach((f,i)=>{ const s = 1+Math.sin(t*9+i*1.7)*.18; f.scale.set(s,1+Math.sin(t*11+i)*.25,s); });
+  dice.rotation.y += dt*.15;
+  updateBursts(dt);
+  controls.update();
+  renderer.render(scene, camera);
+}
+loop();
+addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
 </body>
-
 </html>
