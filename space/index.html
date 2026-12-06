@@ -327,8 +327,9 @@ const clickables = [cake, dice];
 photos.forEach((p,i)=>{
   const tex = loader.load(p.src);
   const frame = new THREE.Group();
-  const back = i < 3;
-  frame.position.set(back ? -2.2+i*2.2 : -5.88, back ? 2.6 : 2.4, back ? -4.38 : -2.2+i*2.2);
+  const back = i < 2; // first two stacked on the back wall's left segment (clear of the window)
+  if (back) frame.position.set(-4.7, i===0 ? 1.5 : 2.7, -4.38);
+  else frame.position.set(-5.88, 2.4, -3.3 + (i-2)*2.2); // left wall, evenly spaced
   if (!back) frame.rotation.y = Math.PI/2;
   scene.add(frame);
   box(.9,.9,.05,M.woodD,0,0,0,frame);
