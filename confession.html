@@ -61,8 +61,8 @@ body{margin:0;font-family:"Yuanti SC","YouYuan","STYuanti","PingFang SC","Micros
 </style>
 </head>
 <body>
-<!-- 告白动态壁纸：全屏背景视频 -->
-<video id="bgVideo" src="bg-dynamic.mp4" poster="bg-poster.jpg" autoplay muted loop playsinline preload="auto" x5-video-player-type="h5" x5-playsinline="true"></video>
+<!-- 告白动态壁纸：小文小感的动态聊天背景，全屏背景 -->
+<img id="bgVideo" src="confession-bg.gif" alt="">
 <div id="bgVeil"></div>
 
 <!-- 第一幕：密码 -->
@@ -170,21 +170,6 @@ body{margin:0;font-family:"Yuanti SC","YouYuan","STYuanti","PingFang SC","Micros
   }
   document.getElementById("gateBtn").addEventListener("click",tryGate);
   pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") tryGate(); });
-
-  /* 动态壁纸：微信内自动播（与首页同款逻辑） */
-  var bgv=document.getElementById("bgVideo");
-  if(bgv){
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){bgv.removeAttribute("autoplay");bgv.pause();}
-    else{
-      var tryBgPlay=function(){var p=bgv.play();if(p&&p.catch){p.catch(function(){});}};
-      tryBgPlay();
-      document.addEventListener("WeixinJSBridgeReady",tryBgPlay,false);
-      var bgOnce=function(){tryBgPlay();document.removeEventListener("touchstart",bgOnce);document.removeEventListener("click",bgOnce);};
-      document.addEventListener("touchstart",bgOnce,{passive:true});
-      document.addEventListener("click",bgOnce);
-      document.addEventListener("visibilitychange",function(){if(!document.hidden)tryBgPlay();});
-    }
-  }
 
   /* 背景漂浮爱心/花瓣 */
   var bg=document.getElementById("bgCanvas"), bctx=bg.getContext("2d"), parts=[];
